@@ -1,6 +1,6 @@
 # 3. A Jacobsthal congruence for powers of cyclotomic polynomials
 
-*Status: proof on paper (below) and numerical verification (about 300,000 cases, no failures).
+*Status: elementary proof on paper (below) and numerical verification (about 300,000 cases, no failures).
 Lean formalization in progress. The central trinomial special case is due to Pan & Sun; the general
 statement appears to be new (see Prior work).*
 
@@ -8,7 +8,7 @@ statement appears to be new (see Prior work).*
 
 Let F(x) = ∏_d (1 − x^d)^(e_d), a finite product with integer exponents e_d (every product or ratio
 of cyclotomic polynomials Φ_m with m > 1 has this form, since Φ_m(x) = ∏_{d|m} (1 − x^d)^μ(m/d)).
-Write c(N, K) = [x^K] F(x)^N. Let p ≥ 5 be a prime dividing none of the d with e_d ≠ 0, and let
+Write c(N, K) = [x^K] F(x)^N. Let p be an odd prime dividing none of the d with e_d ≠ 0, and let
 r ≥ 1 with p^(r−1) | N. Then for every K ≥ 0
 
   (a) c(Np, Kp) ≡ c(N, K)   (mod p^(2r)),
@@ -16,49 +16,47 @@ r ≥ 1 with p^(r−1) | N. Then for every K ≥ 0
 
 ## Proof
 
-Expanding each factor binomially,
+Write C(a, b) = a(a−1)⋯(a−b+1)/b! for a ∈ ℤ, b ∈ ℕ (an integer). Expanding each factor binomially,
 
   c(M, K) = Σ_j ∏_d (−1)^(j_d) C(M e_d, j_d),
 
-over tuples j = (j_d) of non-negative integers with Σ_d d·j_d = K, where C(a, b) is the generalized
-binomial coefficient a(a−1)⋯(a−b+1)/b!. Two facts about C:
+over tuples j = (j_d) of non-negative integers with Σ_d d·j_d = K.
 
-1. **Kummer-type bound.** For b ≥ 1, C(a, b) = (a/b)·C(a−1, b−1), so v_p(C(a, b)) ≥ v_p(a) − v_p(b).
-2. **Jacobsthal.** For p ≥ 5 and integers a, b ≥ 0,
-   C(pa, pb) = C(a, b)·(1 + O(p^(3 + v_p(a) + v_p(b))))
-   (Jacobsthal 1952; for a ≥ 0 it is the classical statement; for a = −m < 0 it follows from the
-   identity C(−mp, bp)/C(−m, b) = C((m+b)p, bp)/C(m+b, b), valid for odd p, whose right side is the
-   classical case with v_p(m+b) + v_p(b) + v_p(m) ≥ v_p(a) + v_p(b)).
+**Fact 1.** For b ≥ 1, b·C(a, b) = a·C(a−1, b−1), so v_p(C(a, b)) ≥ v_p(a) − v_p(b).
 
-**(b).** If p ∤ K, every tuple j has some j_d with p ∤ j_d. By fact 1 that factor has valuation
+**Lemma (elementary Jacobsthal).** For an odd prime p, M ∈ ℤ and J ∈ ℕ,
+
+  C(pM, pJ) ≡ C(M, J)   (mod p^(2 v_p(M) + 2)).
+
+*Proof.* Let S = {1 ≤ k < pJ : p ∤ k} and D = ∏_{k∈S} k, a p-adic unit. Splitting
+(pJ)! and ∏_{k<pJ} (pM − k) into the factors with p | k and those without, and noting |S| is even,
+
+  D · C(pM, pJ) = C(M, J) · ∏_{k∈S} (k − pM).
+
+Modulo y² with y = pM the product is D − y·E, where E = D·Σ_{k∈S} 1/k (a p-adic integer). Pairing k
+with pJ − k gives 2·Σ_{k∈S} 1/k = pJ·Σ_{k∈S} 1/(k(pJ − k)), so v_p(E) ≥ 1 + v_p(J). Hence
+D·(C(pM, pJ) − C(M, J)) = C(M, J)·(−yE + y²R) with R a p-adic integer, and by Fact 1
+v_p(C(M, J)·y·E) ≥ (v_p(M) − v_p(J)) + (v_p(M) + 1) + (1 + v_p(J)) = 2v_p(M) + 2, while
+v_p(y²) = 2v_p(M) + 2. (J = 0 or M = 0 is trivial.) ∎
+
+(Jacobsthal's classical theorem gives more for p ≥ 5, but this weaker form is all that is needed,
+and it holds for p = 3 too.)
+
+**(b).** If p ∤ K, every tuple j has some j_d with p ∤ j_d. By Fact 1 that factor has valuation
 ≥ v_p(Np e_d) ≥ r, so every term, and c(Np, K), is ≡ 0 mod p^r.
 
-**(a).** Split the tuples for c(Np, Kp) by u = min_d v_p(j_d) over the j_d ≠ 0.
+**(a).** Split the tuples for c(Np, Kp).
 
-*Tuples with u = 0.* Because Σ d·j_d = Kp ≡ 0 (mod p) and p ∤ d, the indices with p ∤ j_d cannot be
-alone: there are at least two. Each of those factors has valuation ≥ r (fact 1), so the term is
-≡ 0 mod p^(2r).
+*Some p ∤ j_d.* Since Σ d·j_d = Kp ≡ 0 (mod p) and p ∤ d, at least two indices have p ∤ j_d (one alone
+would make Σ d·j_d ≢ 0). Each such factor has valuation ≥ r by Fact 1, so the term is ≡ 0 mod p^(2r).
 
-*Tuples with u ≥ 1.* These are exactly j = p·j′ for the tuples j′ of c(N, K), and the signs agree
-((−1)^(p j′) = (−1)^(j′) for odd p). Write the two terms as products ∏_d P_d and ∏_d Q_d with
-P_d = C(Np e_d, p j′_d) and Q_d = C(N e_d, j′_d). Telescoping,
-
-  ∏P − ∏Q = Σ_d (P_1⋯P_{d−1})(P_d − Q_d)(Q_{d+1}⋯),
-
-and v_p(P_i) = v_p(Q_i) up to the Jacobsthal factor, so each summand has valuation at least
-V + 3 + v_p(N e_d) + v_p(j′_d), where V = Σ_i v_p(Q_i) ≥ Σ_i max(0, v_p(N) − v_p(j′_i)) (fact 1).
-Let u′ = min v_p(j′_i) over nonzero entries and consider a summand with j′_d ≠ 0:
-
-- if u′ ≥ r − 1: the bound is ≥ 0 + 3 + (r−1) + (r−1) = 2r + 1;
-- if u′ < r − 1 and v_p(j′_d) = u′: V ≥ r − 1 − u′, so the bound is ≥ (r−1−u′) + 3 + (r−1) + u′ = 2r + 1;
-- if u′ < r − 1 and v_p(j′_d) > u′: then u′ is attained at another index i, so V ≥ r − 1 − u′,
-  and the bound is ≥ (r−1−u′) + 3 + (r−1) + (u′+1) = 2r + 2.
-
-So every term difference is ≡ 0 mod p^(2r), which proves (a). ∎
+*All p | j_d.* These are j = p·j′ for the tuples j′ of c(N, K), with the same signs (p odd). By the
+Lemma with M = N e_d, each factor satisfies C(Np e_d, p j′_d) ≡ C(N e_d, j′_d) mod p^(2(r−1)+2) = p^(2r).
+A product of integers congruent factor by factor is congruent, so the terms agree mod p^(2r). ∎
 
 ## Consequences for open OEIS conjectures (all due to Peter Bala)
 
-For p ≥ 5 not dividing any d (for trinomial-type F this means p ≥ 5):
+For odd p not dividing any d (for F involving 1+x+x² this means p ≥ 5; otherwise p = 3 may be allowed):
 
 - **Sums of powers.** For s ≥ 2, a_s(n) = Σ_K c(n, K)^s satisfies a_s(n p^r) ≡ a_s(n p^(r−1)) (mod p^(2r)).
   Proof: in a_s(np^r), terms with p ∤ K are ≡ 0 mod p^(sr) by (b); the rest pair with the terms of
@@ -67,7 +65,7 @@ For p ≥ 5 not dividing any d (for trinomial-type F this means p ≥ 5):
   higher power. (s = 2 is A082758, already known via Pan and Sun.)
 - **Diagonal coefficients.** a(n) = c(mn, kn) satisfies a(n p^r) ≡ a(n p^(r−1)) (mod p^(2r)), by (a) with
   N = mn p^(r−1), K = kn p^(r−1). This settles **A228960** (F = 1+x+x³+x⁴ = (1+x)(1+x³), Conjecture 1) and its
-  Conjecture 2 for every ratio of products of cyclotomic polynomials, with the excluded primes being 2, 3 and
+  Conjecture 2 for every ratio of products of cyclotomic polynomials, with the excluded primes being 2 and
   those dividing a cyclotomic index. It also settles **A240688** (F = (1+x+x²+x³)/(1−x²)) and re-proves
   **A246437** (a(n) = ((−1)^n + central trinomial coefficient)/2), whose congruence already follows from Pan–Sun.
 
