@@ -11,7 +11,7 @@ with the terms in the OEIS entry, so a mis-parsed name cannot produce a false "p
 Usage: python3 tools/dfinite.py            # all candidates, writes results/dfinite.jsonl
        python3 tools/dfinite.py A105696    # one entry, verbose
 """
-import json, pathlib, re, sys
+import json, pathlib, re, signal, sys
 import sympy as sp
 from sympy.parsing.sympy_parser import (parse_expr, standard_transformations,
                                         implicit_multiplication_application, convert_xor)
@@ -149,15 +149,21 @@ def candidates():
 
 
 if __name__ == "__main__":
+    def _alarm(*_): raise TimeoutError
+    signal.signal(signal.SIGALRM, _alarm)
     want = set(sys.argv[1:])
     res = []
     for r in candidates():
         if want and r["id"] not in want:
             continue
+        signal.alarm(90)  # nested radicals can make simplification run for hours
         try:
             o = prove(r, verbose=bool(want))
+        except TimeoutError:
+            o = {"id": r["id"], "status": "timeout"}
         except Exception as e:
             o = {"id": r["id"], "status": f"error: {type(e).__name__}"}
+        signal.alarm(0)
         print(o["id"], o["status"], o.get("holds_for_n_ge", ""), flush=True)
         res.append(o)
     if not want:
