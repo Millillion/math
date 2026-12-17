@@ -1,0 +1,314 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\vp}{v_p}
+\newcommand{\coef}[2]{[x^{#1}]\,#2}
+
+\title{Supercongruences for coefficients of powers of cyclotomic products}
+\author{Jordan Last}
+\email{jordan.michael.last@gmail.com}
+\urladdr{X (Twitter): @lastmjs}
+\thanks{This work was commissioned by Jordan Last and carried out essentially entirely by
+Claude, an AI system made by Anthropic, with little human oversight. See the statement at the end
+of the paper.}
+\date{\today}
+
+\begin{abstract}
+Let $F(x)=\prod_d (1-x^d)^{e_d}$ be a finite product with integer exponents; every product or
+quotient of cyclotomic polynomials has this form. We prove that for every odd prime $p$ dividing none
+of the $d$ with $e_d\neq 0$, and every $N$ with $p^{r-1}\mid N$,
+\[
+  \coef{pK}{F(x)^{pN}} \equiv \coef{K}{F(x)^{N}} \pmod{p^{2r}}
+\]
+for all $K\ge 0$, while $p^r$ divides $\coef{n}{F(x)^{pN}}$ whenever $p\nmid n$. The proof is
+elementary: it rests on the congruence $\binom{pM}{pJ}\equiv\binom{M}{J}\pmod{p^{2\vp(M)+2}}$ for
+all integers $M$, which we prove without Jacobsthal's theorem, and on the observation that pairs of
+power series satisfying both congruences are closed under multiplication. As consequences we prove
+conjectures of P.~Bala recorded in the OEIS: the supercongruences
+$a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ (A228960) together
+with Bala's general conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$ with $f$ any ratio of products of
+cyclotomic polynomials, and the same supercongruences for the sums
+$\sum_k T(n,k)^s$ of $s$-th powers of trinomial coefficients for every $s\ge 2$ (A132303--A132305
+for $s=3,4,5$). All results have been formally verified in the Lean~4 proof assistant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A sequence $a(n)$ of integers satisfies the \emph{Gauss congruences} if
+$a(np^r)\equiv a(np^{r-1}) \pmod{p^r}$ for all primes $p$ and $n,r\ge 1$, and a
+\emph{supercongruence} if the modulus can be raised, typically to $p^{2r}$ or $p^{3r}$. For the
+constant terms $\coef{0}{\Lambda(x)^n}$ of powers of a Laurent polynomial the Gauss congruences
+hold in great generality, and the general theory of Dwork crystals \cite{BV} gives congruences
+modulo $p^{s}$; supercongruences modulo $p^{2s}$ are only known in special cases
+(see the discussion in \cite{BV}). For the Ap\'ery numbers and their relatives the stronger
+congruences are classical \cite{Straub}.
+
+The central trinomial coefficients $T_n=\coef{n}{(1+x+x^2)^n}$ form one of the simplest families
+of this type. Pan and Sun \cite{PS} proved $(T_{pn}-T_n)/(pn)^2\in\Z_p$ for primes $p>3$,
+settling a conjecture of Z.-W.~Sun. In a series of comments in the On-Line Encyclopedia of Integer
+Sequences \cite{OEIS}, P.~Bala conjectured analogous supercongruences modulo $p^{2r}$ for many
+related sequences, among them
+\begin{itemize}
+\item A228960, $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$, for primes $p\ge 5$ (Conjecture~1), and,
+  more generally (Conjecture~2), $a(n)=\coef{kn}{f(x)^{mn}}$ for $k\ge1$, $m\in\Z$ and $f$ a
+  quotient of finite products of cyclotomic polynomials, for all but finitely many primes $p$;
+\item A132303, A132304, A132305, the sums $\sum_{k=0}^{2n} T(n,k)^s$ for $s=3,4,5$, where
+  $T(n,k)=\coef{k}{(1+x+x^2)^n}$, for primes $p\ge 5$.
+\end{itemize}
+These do not seem to follow from previously published results. In this note we prove all of them,
+as consequences of a single congruence for the full coefficient array of $F(x)^N$.
+
+\begin{theorem}\label{thm:main}
+Let $D$ be a finite set of positive integers, $e\colon D\to\Z$, and
+$F(x)=\prod_{d\in D}(1-x^d)^{e_d}\in\Z[[x]]$. Write $c(N,K)=\coef{K}{F(x)^N}$ for $N\in\Z$ and
+$K\in\N$. Let $p$ be an odd prime with $p\nmid d$ for all $d\in D$, let $r\ge 1$, and let $N\in\Z$
+with $p^{r-1}\mid N$. Then
+\begin{enumerate}
+\item[(a)] $c(pN,pK)\equiv c(N,K)\pmod{p^{2r}}$ for every $K\ge 0$;
+\item[(b)] $c(pN,n)\equiv 0\pmod{p^{r}}$ for every $n$ with $p\nmid n$.
+\end{enumerate}
+\end{theorem}
+
+Since $\Phi_m(x)=\prod_{d\mid m}(1-x^d)^{\mu(m/d)}$ for $m>1$ and $\Phi_1(x)=-(1-x)$, every quotient
+of products of cyclotomic polynomials equals $\pm F(x)$ for some $F$ as in Theorem~\ref{thm:main}, with
+$D$ the set of divisors of the indices involved. In particular the only primes excluded are $2$ and
+the primes dividing some index $m$ of a cyclotomic factor, which makes the finite exceptional set in
+Bala's Conjecture~2 explicit. The modulus $p^{2r}$ is best possible in general: already
+$T_5-T_1=51-1=50$ is divisible by $5^2$ and not by $5^3$.
+
+Our approach differs from \cite{PS}, which works with the central coefficients only. The key
+observations are that statements (a) and (b) together are multiplicative in $F$
+(Lemma~\ref{lem:mult}), so that it suffices to treat a single factor $(1-x^d)^{e}$, and that for a
+single factor the needed congruence for binomial coefficients has a short elementary proof
+(Lemma~\ref{lem:binom}) that also works for $p=3$.
+
+All statements in this paper have been formalized and checked in Lean~4 with Mathlib; see
+Section~\ref{sec:lean}.
+
+\section{A congruence for binomial coefficients}
+
+For $a\in\Z$ and $b\in\N$ let $\binom{a}{b}=a(a-1)\cdots(a-b+1)/b!\in\Z$. Then
+$\binom{a}{0}=1$ and, for $b\ge 1$,
+\begin{equation}\label{eq:absorb}
+  b\binom{a}{b} = a\binom{a-1}{b-1}.
+\end{equation}
+In particular $\vp\binom{a}{b}\ge \vp(a)-\vp(b)$ for $b\ge 1$ and $a\ne 0$.
+
+\begin{lemma}\label{lem:binom}
+Let $p$ be an odd prime, $M\in\Z$, $J\in\N$ and $s\in\N$ with $p^s\mid M$. Then
+\[
+  \binom{pM}{pJ}\equiv\binom{M}{J}\pmod{p^{2s+2}}.
+\]
+\end{lemma}
+
+Jacobsthal's theorem gives the stronger modulus $p^{3+\vp(M)+\vp(J)+\vp(M-J)}$ for $p\ge5$
+and $M\ge J\ge 0$ \cite{Brun}; the weaker statement above is all we need, it holds for all integers
+$M$, and it has the following short proof.
+
+\begin{proof}
+The case $J=0$ is trivial, so let $J\ge1$ and write $p=q+1$ with $q$ even. Consider
+\[
+  Q(y)=\prod_{l=0}^{J-1}\prod_{t=1}^{q}\,(pl+t-y)\in\Z[y].
+\]
+For any $y\in\Z$, splitting the falling factorial $\prod_{k=0}^{pJ-1}(y-k)$ into blocks
+$k=pl,pl+1,\dots,pl+q$ and using that each block contains an even number $q$ of factors with
+$p\nmid k$ gives
+\[
+  \prod_{k=0}^{pJ-1}(y-k)=\prod_{l=0}^{J-1}(y-pl)\cdot Q(y).
+\]
+Taking $y=pM$ and $y=pJ$ yields
+\[
+  (pJ)!\binom{pM}{pJ}=p^J\,J!\binom{M}{J}\,Q(pM),\qquad (pJ)!=p^J\,J!\,Q(pJ).
+\]
+Replacing $(l,t)$ by $(J-1-l,\,p-t)$ shows $Q(pJ)=Q(0)$ (again because each block has an even
+number of factors). Hence
+\begin{equation}\label{eq:Q}
+  Q(0)\binom{pM}{pJ}=\binom{M}{J}Q(pM).
+\end{equation}
+Write $Q(y)=Q(0)+\alpha y+y^2R(y)$ with $\alpha\in\Z$ and $R\in\Z[y]$. From $Q(pJ)=Q(0)$ we get
+$\alpha=-pJ\,R(pJ)$. Substituting into \eqref{eq:Q} and using \eqref{eq:absorb} in the form
+$J\binom{M}{J}=M\binom{M-1}{J-1}$,
+\[
+  Q(0)\left(\binom{pM}{pJ}-\binom{M}{J}\right)
+  =p^2M^2\left(\binom{M}{J}R(pM)-R(pJ)\binom{M-1}{J-1}\right).
+\]
+The right side is divisible by $p^{2s+2}$. Finally $Q(0)=\prod_{l,t}(pl+t)$ is prime to $p$,
+since $1\le t\le p-1$.
+\end{proof}
+
+\section{Good pairs}
+
+For a power series $A$ write $A_n=\coef{n}{A}$.
+
+\begin{definition}
+Fix an odd prime $p$ and $r\ge1$. A pair $(A,B)$ of power series in $\Z[[x]]$ is \emph{good} if
+\begin{enumerate}
+\item[(G1)] $A_{pK}\equiv B_K\pmod{p^{2r}}$ for all $K\ge 0$, and
+\item[(G2)] $A_n\equiv 0\pmod{p^r}$ for all $n$ with $p\nmid n$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:mult}
+$(1,1)$ is good, and if $(A,B)$ and $(C,D)$ are good then so is $(AC,BD)$.
+\end{lemma}
+
+\begin{proof}
+The first claim is clear. For (G1),
+$(AC)_{pK}=\sum_{i+j=pK}A_iC_j$. If $p\mid i$ then $p\mid j$, and these terms are
+$A_{pi'}C_{pj'}$ with $i'+j'=K$; each is congruent to $B_{i'}D_{j'}$ modulo $p^{2r}$ by (G1), since
+$xy-x'y'=(x-x')y+x'(y-y')$. If $p\nmid i$ then $p\nmid j$, and $A_iC_j\equiv0\pmod{p^{2r}}$
+by (G2). Summing, $(AC)_{pK}\equiv(BD)_K$. For (G2), if $p\nmid n$ and $i+j=n$ then $p\nmid i$ or
+$p\nmid j$, so each term of $(AC)_n=\sum A_iC_j$ is divisible by $p^r$.
+\end{proof}
+
+For $d\ge1$ and $a\in\Z$ we have
+$(1-x^d)^a=\sum_{j\ge0}(-1)^j\binom{a}{j}x^{dj}$, and $(1-x^d)^a(1-x^d)^b=(1-x^d)^{a+b}$
+(Vandermonde's identity for generalized binomial coefficients).
+
+\begin{lemma}\label{lem:single}
+Let $p$ be an odd prime, $r\ge1$, $d\ge1$ with $p\nmid d$, and $a\in\Z$ with $p^{r-1}\mid a$.
+Then $\big((1-x^d)^{pa},(1-x^d)^{a}\big)$ is good.
+\end{lemma}
+
+\begin{proof}
+(G1) Since $p\nmid d$, $d\mid pK$ if and only if $d\mid K$. If $d\nmid K$ both coefficients vanish.
+If $K=dj$, the coefficients are $(-1)^{pj}\binom{pa}{pj}$ and $(-1)^j\binom{a}{j}$; as $p$ is odd
+the signs agree, and Lemma~\ref{lem:binom} with $s=r-1$ gives the congruence modulo $p^{2r}$.
+(G2) Let $p\nmid n$. If $d\nmid n$ the coefficient is $0$. Otherwise $n=dj$ with $p\nmid j$, and
+by \eqref{eq:absorb}, $j\binom{pa}{j}=pa\binom{pa-1}{j-1}$ is divisible by $p\cdot p^{r-1}=p^r$;
+since $p\nmid j$, $p^r\mid\binom{pa}{j}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We have $F^{N}=\prod_{d\in D}(1-x^d)^{Ne_d}$ and $F^{pN}=\prod_{d\in D}(1-x^d)^{pNe_d}$. Each pair
+$\big((1-x^d)^{pNe_d},(1-x^d)^{Ne_d}\big)$ is good by Lemma~\ref{lem:single} with $a=Ne_d$, so
+$(F^{pN},F^N)$ is good by Lemma~\ref{lem:mult}. Conditions (G1) and (G2) are (a) and (b).
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}[Bala's Conjecture~2 for A228960]\label{cor:diag}
+Let $F$ and $p$ be as in Theorem~\ref{thm:main}, let $k\in\N$ and $m\in\Z$, and let
+$a(n)=\coef{kn}{F(x)^{mn}}$. Then $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for all $n\ge0$ and
+$r\ge1$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main}(a) with $N=mnp^{r-1}$ and $K=knp^{r-1}$.
+\end{proof}
+
+\begin{corollary}[A228960, Conjecture~1]
+$a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ satisfies $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for all
+primes $p\ge5$.
+\end{corollary}
+
+\begin{proof}
+$1+x+x^3+x^4=(1+x)(1+x^3)=(1-x^2)(1-x)^{-1}(1-x^6)(1-x^3)^{-1}$, so $D=\{1,2,3,6\}$, and
+Corollary~\ref{cor:diag} applies with $k=m=1$ for every prime $p\ge5$.
+\end{proof}
+
+The same argument applies to the other entries in which Bala states this conjecture for a
+sequence of the form $\coef{kn}{f(x)^{mn}}$ with $f$ a cyclotomic quotient; for instance it gives the
+conjecture in A240688 once one uses the description $a(n)=\coef{n}{((1+x+x^2+x^3)/(1-x^2))^n}$ given
+there (we have not verified that description independently), and then for every odd prime $p$.
+
+\begin{corollary}[Power sums]\label{cor:powsum}
+Let $F$ and $p$ be as in Theorem~\ref{thm:main}, and assume $F$ is a polynomial. For $s\ge2$ let
+$a_s(n)=\sum_{K\ge0}c(n,K)^s$. Then $a_s(np^r)\equiv a_s(np^{r-1})\pmod{p^{2r}}$ for all $n\ge0$ and
+$r\ge 1$.
+\end{corollary}
+
+\begin{proof}
+Let $N=np^{r-1}$. In $a_s(pN)$ the terms with $p\nmid K$ are divisible by $p^{rs}$, hence by
+$p^{2r}$, by Theorem~\ref{thm:main}(b). The remaining terms are $c(pN,pK)^s$, and
+$c(pN,pK)^s-c(N,K)^s$ is divisible by $c(pN,pK)-c(N,K)$, hence by $p^{2r}$.
+\end{proof}
+
+With $F=1+x+x^2=(1-x^3)(1-x)^{-1}$ and $p\ge5$, Corollary~\ref{cor:powsum} proves Bala's conjectures
+in A132303 ($s=3$), A132304 ($s=4$) and A132305 ($s=5$), and the analogous statement for every
+$s\ge2$. For $s=2$ it recovers the known case $\sum_k T(n,k)^2=T_{2n}$, which also follows from
+\cite{PS}. Numerically, the modulus $p^{2r}$ is attained in all three sequences
+(e.g.\ at $p=5$, $n=r=1$ for A132303).
+
+\begin{remark}
+The hypothesis $p\nmid d$ cannot be dropped. For $F=\Phi_5(x)=(1-x^5)(1-x)^{-1}$ and $p=5$, part (a)
+fails already for $N=K=1$: $\coef{5}{\Phi_5(x)^5}-\coef{1}{\Phi_5(x)}=120\not\equiv0\pmod{25}$.
+Similarly $\coef{3}{\Phi_3(x)^3}-\coef{1}{\Phi_3(x)}=6\not\equiv0\pmod 9$.
+On the other hand $p=3$ is allowed whenever $3$ divides no $d$, e.g.\ for $F=1+x$ or $F=\Phi_5$.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+All results above were formalized in Lean~4 using the Mathlib library and checked by the Lean
+kernel; the only axioms used are the standard ones (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). The code is in the public repository \cite{repo}, directory
+\texttt{projects/cyclotomic-supercongruences/lean}. The power series $(1-x^d)^a$ is realized as
+$\mathrm{expand}_d\big(\mathrm{rescale}_{-1}(\mathrm{binomialSeries}\,a)\big)$, so that the exponent
+laws come from Mathlib's binomial series. The correspondence is:
+\begin{center}
+\begin{tabular}{ll}
+Lemma~\ref{lem:binom} & \texttt{choose\_mul\_sub}\\
+Lemma~\ref{lem:mult} & \texttt{good\_mul}\\
+Lemma~\ref{lem:single} & \texttt{good\_S}\\
+Theorem~\ref{thm:main} & \texttt{cyclo\_jacobsthal}, \texttt{cyclo\_vanish}\\
+Corollary~\ref{cor:diag} & \texttt{bala\_conj2}\\
+Corollary (A228960) & \texttt{A228960\_supercong}\\
+Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
+\texttt{A13230}$\{3,4,5\}$\texttt{\_supercong}
+\end{tabular}
+\end{center}
+Before the proof was found, the statement was tested numerically for nine choices of $F$ and all
+primes $p\le19$ (about $3\times10^5$ cases), with the tools in the same repository.
+
+\section*{Statement on authorship and AI use}
+This work was commissioned by Jordan Last and done essentially entirely by Claude, an AI system made
+by Anthropic, with little oversight from him. Claude found the theorem, wrote the proofs, carried out
+the numerical tests, wrote the Lean formalization and wrote this paper. Jordan Last chose the general
+direction of the project (searching the OEIS for open conjectures) and did not check the mathematical
+arguments in detail. The correctness of every result stated here rests on the Lean formalization
+\cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
+informal proofs in the text as an exposition of that formal proof.
+
+\begin{thebibliography}{9}
+
+\bibitem{BV}
+F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards
+supercongruences}, Int.\ Math.\ Res.\ Not.\ IMRN (2023); arXiv:2105.14841.
+
+\bibitem{Brun}
+V.~Brun, J.~O.~Stubban, J.~E.~Fjeldstad, R.~Tambs Lyche, K.~E.~Aubert, W.~Ljunggren and
+E.~Jacobsthal, \emph{On the divisibility of the difference between two binomial coefficients},
+Den 11te Skandinaviske Matematikerkongress, Trondheim, 1949 (1952), 42--54.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org}, entries A132303, A132304, A132305, A228960, A240688.
+
+\bibitem{PS}
+H.~Pan and Z.-W.~Sun, \emph{Supercongruences for central trinomial coefficients},
+arXiv:2012.05121.
+
+\bibitem{Straub}
+A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions},
+Algebra Number Theory \textbf{8} (2014); arXiv:1401.0854.
+
+\bibitem{repo}
+\url{https://github.com/lastmjs/math}.
+
+\end{thebibliography}
+
+\end{document}
