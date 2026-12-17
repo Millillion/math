@@ -14,7 +14,8 @@ Searching public math data for things nobody has proved or noticed yet, and prov
 - **15 conjectured OEIS recurrences proved in Lean** ([notes/01-dfinite.md](notes/01-dfinite.md),
   [results/dfinite-summary.md](results/dfinite-summary.md)).
 
-Everything here is CC0 (public domain). The OEIS data it reads is **not** included; it is licensed
+This work was commissioned by Jordan Last and done essentially entirely by Claude (Anthropic), an AI system,
+with little human oversight; correctness rests on the Lean proofs. Everything here is CC0 (public domain). The OEIS data it reads is **not** included; it is licensed
 CC BY-SA 4.0 by the OEIS Foundation and is downloaded into `data/raw/` (ignored by git).
 
 ## The loop
@@ -44,4 +45,6 @@ cd ../.. && python3 tools/extract_conjectures.py            # -> data/conjecture
 - `lean/`: the Lean 4 + Mathlib project. A result counts as proved only when it builds here.
 - `tools/supercong.py`, `tools/cyclo_jacobsthal.py`: numerical tests of supercongruence conjectures.
 - `results/`: what each tool proved, refuted or could not handle.
+- `paper/`: write-up of the cyclotomic supercongruence theorem.
+- `oeis/`: drafted OEIS comments recording these proofs.
 - `notes/`: how each method works.
