@@ -10,28 +10,28 @@ Proved in `lean/CyclotomicSupercongruences/` (paper: `paper/main.tex`, PDF in th
 
 ```
 %C A228960 Conjectures 1 and 2 above are true. More precisely, let f(x) = Product_{d in D} (1 - x^d)^e(d) with D a finite set of positive integers and e(d) integers (every quotient of products of cyclotomic polynomials has this form up to sign); then a_(k,m,f)(n*p^r) == a_(k,m,f)(n*p^(r-1)) (mod p^(2*r)) for every odd prime p that divides no d in D. So the exceptional primes in Conjecture 2 are at most 2 and the primes dividing some d. This follows from the congruence [x^(p*K)] f(x)^(p*N) == [x^K] f(x)^N (mod p^(2*r)) whenever p^(r-1) divides N. The proofs have been formally verified in the Lean 4 proof assistant (see link); they were found and formalized by an AI system (Claude, Anthropic). - _Jordan Last_, Dec 17 2026
-%H A228960 Jordan Last, <a href="https://github.com/lastmjs/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
+%H A228960 Jordan Last, <a href="https://github.com/Millillion/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
 ```
 
 ## A132303
 
 ```
 %C A132303 The supercongruence conjecture above is true: a(n*p^k) == a(n*p^(k-1)) (mod p^(2*k)) for all primes p >= 5 and positive integers n and k. The same holds for Sum_{k=0..2n} trinomial(n,k)^s for every s >= 2. The proof has been formally verified in the Lean 4 proof assistant (see link); it was found and formalized by an AI system (Claude, Anthropic). - _Jordan Last_, Dec 17 2026
-%H A132303 Jordan Last, <a href="https://github.com/lastmjs/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
+%H A132303 Jordan Last, <a href="https://github.com/Millillion/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
 ```
 
 ## A132304
 
 ```
 %C A132304 The supercongruence conjecture above is true: a(n*p^k) == a(n*p^(k-1)) (mod p^(2*k)) for all primes p >= 5 and positive integers n and k. The same holds for Sum_{k=0..2n} trinomial(n,k)^s for every s >= 2. The proof has been formally verified in the Lean 4 proof assistant (see link); it was found and formalized by an AI system (Claude, Anthropic). - _Jordan Last_, Dec 17 2026
-%H A132304 Jordan Last, <a href="https://github.com/lastmjs/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
+%H A132304 Jordan Last, <a href="https://github.com/Millillion/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
 ```
 
 ## A132305
 
 ```
 %C A132305 The supercongruence conjecture above is true: a(n*p^k) == a(n*p^(k-1)) (mod p^(2*k)) for all primes p >= 5 and positive integers n and k. The same holds for Sum_{k=0..2n} trinomial(n,k)^s for every s >= 2. The proof has been formally verified in the Lean 4 proof assistant (see link); it was found and formalized by an AI system (Claude, Anthropic). - _Jordan Last_, Dec 17 2026
-%H A132305 Jordan Last, <a href="https://github.com/lastmjs/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
+%H A132305 Jordan Last, <a href="https://github.com/Millillion/math">Supercongruences for coefficients of powers of cyclotomic products</a>, Lean 4 formalization and paper draft, 2026. DOI-HERE
 ```
 
 ## Not included
