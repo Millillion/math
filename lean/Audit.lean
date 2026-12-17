@@ -14,3 +14,6 @@ import MathPatterns
 #print axioms MathPatterns.OEIS.A247173_recurrence
 #print axioms MathPatterns.OEIS.A261196_recurrence
 #print axioms MathPatterns.OEIS.A292461_recurrence
+#print axioms CycloJacobsthal.choose_mul_sub
+#print axioms CycloJacobsthal.cyclo_jacobsthal
+#print axioms CycloJacobsthal.cyclo_vanish

@@ -14,3 +14,5 @@ import MathPatterns.OEIS.A247102
 import MathPatterns.OEIS.A247173
 import MathPatterns.OEIS.A261196
 import MathPatterns.OEIS.A292461
+import MathPatterns.Cyclo.BinomLemma
+import MathPatterns.Cyclo.Main
