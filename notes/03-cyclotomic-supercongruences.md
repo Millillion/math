@@ -1,8 +1,8 @@
 # 3. A Jacobsthal congruence for powers of cyclotomic polynomials
 
 *Status: proof on paper (below) and numerical verification (about 300,000 cases, no failures).
-Lean formalization not done yet. Literature search so far has found no prior statement; novelty not
-yet established.*
+Lean formalization in progress. The central trinomial special case is due to Pan & Sun; the general
+statement appears to be new (see Prior work).*
 
 ## Theorem
 
@@ -66,10 +66,25 @@ For p ≥ 5 not dividing any d (for trinomial-type F this means p ≥ 5):
   This settles **A132303, A132304, A132305** (cubes, 4th and 5th powers of trinomial coefficients) and every
   higher power. (s = 2 is A082758, already known via Pan and Sun.)
 - **Diagonal coefficients.** a(n) = c(mn, kn) satisfies a(n p^r) ≡ a(n p^(r−1)) (mod p^(2r)), by (a) with
-  N = mn p^(r−1), K = kn p^(r−1). This settles **A228960** (F = (1+x)(1+x³), Conjecture 1) and its
+  N = mn p^(r−1), K = kn p^(r−1). This settles **A228960** (F = 1+x+x³+x⁴ = (1+x)(1+x³), Conjecture 1) and its
   Conjecture 2 for every ratio of products of cyclotomic polynomials, with the excluded primes being 2, 3 and
-  those dividing a cyclotomic index. It also settles **A240688** (F = (1+x+x²+x³)/(1−x²)) and **A246437**
-  (a(n) = ((−1)^n + central trinomial coefficient)/2).
+  those dividing a cyclotomic index. It also settles **A240688** (F = (1+x+x²+x³)/(1−x²)) and re-proves
+  **A246437** (a(n) = ((−1)^n + central trinomial coefficient)/2), whose congruence already follows from Pan–Sun.
+
+## Prior work (literature check, 2026-12-16)
+
+- **Already known: the central trinomial case.** Pan & Sun, "Supercongruences for central trinomial
+  coefficients", arXiv:2012.05121 (Front. Comb. Number Theory 2 (2026)). It proves
+  (T_{pn} − T_n)/(pn)² ∈ ℤ_p for p > 3. That is the case F = 1+x+x², K = N, with a stronger modulus.
+  It also covers A002426, A082758 (s = 2) and A168597, and so A246437, which is a combination of
+  central trinomials.
+- **Closest analogue.** Straub, Algebra & Number Theory 8 (2014), Lemma 5.3, arXiv:1401.0854. Same
+  "c(p^r n, pk) ≡ c(p^{r−1} n, k) mod p^{2r}" shape, but for a multinomial family.
+- **General theory.** Beukers–Vlasenko, Dwork crystals III (arXiv:2105.14841), covers mod p^s;
+  p^{2s} is known only in special cases.
+- **Not found anywhere: the general statement (a) for all K and all cyclotomic products, part (b),
+  power sums with s ≥ 3 (A132303–A132305), and A228960 and A240688.** OEIS lists these only as Bala's
+  open conjectures. Assessment: apparently new, moderate–high confidence.
 
 ## Evidence
 
