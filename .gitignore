@@ -3,3 +3,4 @@ __pycache__/
 .lake/
 data/conjectures.jsonl
 results.log
+.venv/

@@ -28,5 +28,8 @@ cd ../.. && python3 tools/extract_conjectures.py            # -> data/conjecture
 - `tools/extract_conjectures.py`: finds every conjecture line in the OEIS entries.
 - `tools/dfinite.py`: proves conjectured recurrences for sequences whose generating function is known
   in closed form (see [notes/01-dfinite.md](notes/01-dfinite.md)).
+- `tools/lean_dfinite.py`: turns each of those proofs into a Lean theorem with a checkable certificate.
+- `lean/`: the Lean 4 + Mathlib project. A result counts as proved only when it builds here.
+- `tools/supercong.py`, `tools/cyclo_jacobsthal.py`: numerical tests of supercongruence conjectures.
 - `results/`: what each tool proved, refuted or could not handle.
-- `notes/`: plain-language explanations of each step, written for learning.
+- `notes/`: how each method works.

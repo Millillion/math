@@ -1,0 +1,15 @@
+A132303 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 2)
+A132304 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 2)
+A132305 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=7 n=1 r=1 (v_p = 2)
+A228960 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 2)
+A177316 a(np^r) == a(np^(r-1)) mod p^(3r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 3)
+A098274 a(np^r) == a(np^(r-1)) mod p^(3r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 3)
+A098274 a(np^r-1) == a(np^(r-1)-1) mod p^(3r): 167 tests, holds; smallest margin 0 at p=5 n=3 r=1 (v_p = 3)
+A246437 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 2)
+A240688 a(np^r) == a(np^(r-1)) mod p^(2r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 2)
+A172434 a(np^r) == a(np^(r-1)) mod p^(3r): 167 tests, holds; smallest margin 0 at p=5 n=2 r=1 (v_p = 3)
+A255672 a(np^r) == a(np^(r-1)) mod p^(2r): 193 tests, holds; smallest margin 0 at p=3 n=1 r=1 (v_p = 2)
+A091527 a(np^r) == a(np^(r-1)) mod p^(3r): 167 tests, holds; smallest margin 0 at p=5 n=1 r=1 (v_p = 3)
+A008485 a(p) == p+1 mod p^2: primes up to 97, holds; valuations [2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+A008705 a(p) == -1-p mod p^2: primes up to 97, holds; valuations [2, 1000000000, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+A008705 a(2p) == p-1 mod p^2: primes up to 97, holds; valuations [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]

@@ -6,7 +6,8 @@
 
 Reading the full entries afterwards showed that 3 of the 18 already carry a note settling them
 (A105696 and A242566 verified by Robert Israel in June 2026; A182959 derived from a first-order recurrence).
-That leaves **15 proofs not yet recorded in the OEIS**:
+That leaves **15 proofs not yet recorded in the OEIS**. All 15 are machine-checked in Lean
+(`lean/MathPatterns/OEIS/`, axioms audited by `lean/Audit.lean`: only propext, Classical.choice, Quot.sound):
 
 | Entry | Recurrence order | Recurrence holds for | Fails at |
 |---|---|---|---|
