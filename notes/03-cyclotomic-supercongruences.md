@@ -1,7 +1,7 @@
 # 3. A Jacobsthal congruence for powers of cyclotomic polynomials
 
-*Status: elementary proof on paper (below) and numerical verification (about 300,000 cases, no failures).
-Lean formalization in progress. The central trinomial special case is due to Pan & Sun; the general
+*Status: **proved in Lean** (`lean/MathPatterns/Cyclo/`, axioms propext, Classical.choice, Quot.sound only),
+plus numerical verification (about 300,000 cases, no failures). The central trinomial special case is due to Pan & Sun; the general
 statement appears to be new (see Prior work).*
 
 ## Theorem
@@ -90,3 +90,23 @@ For odd p not dividing any d (for F involving 1+x+x² this means p ≥ 5; otherw
 quotients, negative exponents), primes 5–19, all N with Np ≤ 400 and all K: no failures.
 `tools/supercong.py` checks the OEIS sequences themselves. Control runs with p dividing some d fail, as the
 theorem predicts.
+
+## Lean formalization
+
+| Statement | Lean name | File |
+|---|---|---|
+| C(pM, pJ) ≡ C(M, J) mod p^(2s+2) when p^s ∣ M | `choose_mul_sub` | `Cyclo/BinomLemma.lean` |
+| Theorem (a) | `cyclo_jacobsthal` | `Cyclo/Main.lean` |
+| Theorem (b) | `cyclo_vanish` | `Cyclo/Main.lean` |
+| A228960 Conjecture 2 (general cyclotomic f, any k, m) | `bala_conj2` | `Cyclo/OEIS.lean` |
+| A228960 Conjecture 1 | `A228960_supercong` | `Cyclo/OEIS.lean` |
+| Σ_k T(n,k)^s, every s ≥ 2 | `trinomPowSum_supercong` | `Cyclo/OEIS.lean` |
+| A132303 / A132304 / A132305 | `A132303_supercong`, … | `Cyclo/OEIS.lean` |
+
+The Lean proof is organized around *good pairs*: (A, B) is good when [x^(pK)]A ≡ [x^K]B mod p^(2r) and
+p^r ∣ [x^n]A for p ∤ n. Good pairs are closed under multiplication, and each factor
+((1−x^d)^(pM), (1−x^d)^M) is good by the binomial lemma, so no sums over tuples are needed.
+`(1 − x^d)^a` is `S d a`, shown equal to `expand d (rescale (−1) (binomialSeries ℤ a))`.
+
+A240688 and A246437 are not formalized: their OEIS definitions are generating functions, and the
+identification with [x^n] F^n is quoted from OEIS, not proved here.

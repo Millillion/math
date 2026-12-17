@@ -17,3 +17,9 @@ import MathPatterns
 #print axioms CycloJacobsthal.choose_mul_sub
 #print axioms CycloJacobsthal.cyclo_jacobsthal
 #print axioms CycloJacobsthal.cyclo_vanish
+#print axioms CycloJacobsthal.bala_conj2
+#print axioms CycloJacobsthal.A228960_supercong
+#print axioms CycloJacobsthal.trinomPowSum_supercong
+#print axioms CycloJacobsthal.A132303_supercong
+#print axioms CycloJacobsthal.A132304_supercong
+#print axioms CycloJacobsthal.A132305_supercong

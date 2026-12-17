@@ -2,6 +2,18 @@
 
 Searching public math data for things nobody has proved or noticed yet, and proving them.
 
+## Results so far
+
+- **A new supercongruence theorem for powers of cyclotomic polynomials, proved in Lean.** For
+  F = ∏ (1 − x^d)^(e_d) (any product or ratio of cyclotomic polynomials), any odd prime p dividing no d,
+  and p^(r−1) | N: [x^(pK)] F^(pN) ≡ [x^K] F^N (mod p^(2r)). This settles open conjectures of Peter Bala
+  in OEIS A228960 (Conjectures 1 and 2) and A132303, A132304, A132305 (sums of cubes, 4th and 5th powers
+  of trinomial coefficients; in fact every power s ≥ 2). The special case of central trinomial
+  coefficients is due to Pan and Sun; the general statement appears to be new.
+  See [notes/03-cyclotomic-supercongruences.md](notes/03-cyclotomic-supercongruences.md).
+- **15 conjectured OEIS recurrences proved in Lean** ([notes/01-dfinite.md](notes/01-dfinite.md),
+  [results/dfinite-summary.md](results/dfinite-summary.md)).
+
 Everything here is CC0 (public domain). The OEIS data it reads is **not** included; it is licensed
 CC BY-SA 4.0 by the OEIS Foundation and is downloaded into `data/raw/` (ignored by git).
 
