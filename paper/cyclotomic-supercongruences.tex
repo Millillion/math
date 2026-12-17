@@ -18,6 +18,11 @@
 
 \title{Supercongruences for coefficients of powers of cyclotomic products}
 \author{Jordan Last}
+\email{jordan.michael.last@gmail.com}
+\urladdr{X (Twitter): TWITTER-HANDLE-HERE}
+\thanks{This work was commissioned by Jordan Last and carried out essentially entirely by
+Claude, an AI system made by Anthropic, with little human oversight. See the statement at the end
+of the paper.}
 \date{\today}
 
 \begin{abstract}
@@ -269,10 +274,14 @@ Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
 Before the proof was found, the statement was tested numerically for nine choices of $F$ and all
 primes $p\le19$ (about $3\times10^5$ cases), with the tools in the same repository.
 
-\section*{Acknowledgment}
-The theorem, its proof and the Lean formalization were developed with substantial assistance from
-an AI system (Claude, Anthropic). The author has checked the arguments and takes responsibility for
-the content.
+\section*{Statement on authorship and AI use}
+This work was commissioned by Jordan Last and done essentially entirely by Claude, an AI system made
+by Anthropic, with little oversight from him. Claude found the theorem, wrote the proofs, carried out
+the numerical tests, wrote the Lean formalization and wrote this paper. Jordan Last chose the general
+direction of the project (searching the OEIS for open conjectures) and did not check the mathematical
+arguments in detail. The correctness of every result stated here rests on the Lean formalization
+\cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
+informal proofs in the text as an exposition of that formal proof.
 
 \begin{thebibliography}{9}
 
