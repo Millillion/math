@@ -31,7 +31,7 @@ lakefile.toml, lean-toolchain, lake-manifest.json, Audit.lean
 
 | Paper | Project |
 |---|---|
-| Supercongruences for coefficients of powers of cyclotomic products | [cyclotomic-supercongruences](projects/cyclotomic-supercongruences/) |
+| [Supercongruences for coefficients of powers of cyclotomic products](papers/cyclotomic-supercongruences.pdf) | [cyclotomic-supercongruences](projects/cyclotomic-supercongruences/) |
 
 ## Projects
 
@@ -46,6 +46,7 @@ lakefile.toml, lean-toolchain, lake-manifest.json, Audit.lean
 ```bash
 scripts/build.sh                              # build every project, then print the axiom audit
 scripts/build.sh CyclotomicSupercongruences   # one project
+scripts/build-papers.sh                       # compile every paper into papers/
 ```
 
 A result counts as proved only when it builds and `Audit.lean` shows it uses nothing beyond Lean's standard
@@ -62,7 +63,8 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). The first build downloads 
    ```
    plus a root file `projects/<name>/lean/<LibraryName>.lean` importing its modules.
 3. Add the main theorems to `Audit.lean`.
-4. If there is a paper, keep its LaTeX in `projects/<name>/paper/` and copy the built PDF to `papers/`.
+4. If there is a paper, write it as `projects/<name>/paper/main.tex`; `scripts/build-papers.sh` puts the PDF in
+   `papers/<name>.pdf`.
 
 ## Getting the OEIS data
 

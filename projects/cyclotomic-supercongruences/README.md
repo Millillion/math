@@ -4,6 +4,9 @@
 plus numerical verification (about 300,000 cases, no failures). The central trinomial special case is due to Pan & Sun; the general
 statement appears to be new (see Prior work).*
 
+**Paper:** [papers/cyclotomic-supercongruences.pdf](../../papers/cyclotomic-supercongruences.pdf)
+(source: [paper/main.tex](paper/main.tex)).
+
 ## Theorem
 
 Let F(x) = ∏_d (1 − x^d)^(e_d), a finite product with integer exponents e_d (every product or ratio

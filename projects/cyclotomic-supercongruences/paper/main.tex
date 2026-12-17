@@ -25,6 +25,8 @@ Claude, an AI system made by Anthropic, with little human oversight. See the sta
 of the paper.}
 \date{\today}
 
+\begin{document}
+
 \begin{abstract}
 Let $F(x)=\prod_d (1-x^d)^{e_d}$ be a finite product with integer exponents; every product or
 quotient of cyclotomic polynomials has this form. We prove that for every odd prime $p$ dividing none
@@ -202,16 +204,17 @@ $(F^{pN},F^N)$ is good by Lemma~\ref{lem:mult}. Conditions (G1) and (G2) are (a)
 \section{Consequences}
 
 \begin{corollary}[Bala's Conjecture~2 for A228960]\label{cor:diag}
-Let $F$ and $p$ be as in Theorem~\ref{thm:main}, let $k\in\N$ and $m\in\Z$, and let
-$a(n)=\coef{kn}{F(x)^{mn}}$. Then $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for all $n\ge0$ and
+Let $F$ and $p$ be as in Theorem~\ref{thm:main}, let $f=\pm F$, let $k\in\N$ and $m\in\Z$, and let
+$a(n)=\coef{kn}{f(x)^{mn}}$. Then $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for all $n\ge0$ and
 $r\ge1$.
 \end{corollary}
 
 \begin{proof}
-Apply Theorem~\ref{thm:main}(a) with $N=mnp^{r-1}$ and $K=knp^{r-1}$.
+Apply Theorem~\ref{thm:main}(a) with $N=mnp^{r-1}$ and $K=knp^{r-1}$. If $f=-F$ instead, $a(n)$
+changes by the factor $(-1)^{mn}$, which is the same for $np^r$ and $np^{r-1}$ because $p$ is odd.
 \end{proof}
 
-\begin{corollary}[A228960, Conjecture~1]
+\begin{corollary}[A228960, Conjecture~1]\label{cor:A228960}
 $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ satisfies $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for all
 primes $p\ge5$.
 \end{corollary}
@@ -255,10 +258,12 @@ On the other hand $p=3$ is allowed whenever $3$ divides no $d$, e.g.\ for $F=1+x
 
 All results above were formalized in Lean~4 using the Mathlib library and checked by the Lean
 kernel; the only axioms used are the standard ones (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). The code is in the public repository \cite{repo}, directory
-\texttt{projects/cyclotomic-supercongruences/lean}. The power series $(1-x^d)^a$ is realized as
-$\mathrm{expand}_d\big(\mathrm{rescale}_{-1}(\mathrm{binomialSeries}\,a)\big)$, so that the exponent
-laws come from Mathlib's binomial series. The correspondence is:
+\texttt{Quot.sound}). The code is in the public repository \cite{repo}, in the directory
+\begin{center}\texttt{projects/cyclotomic-supercongruences/lean}.\end{center} The power series $(1-x^d)^a$ is realized as
+\[
+  \mathrm{expand}_d\big(\mathrm{rescale}_{-1}(\mathrm{binomialSeries}\,a)\big),
+\]
+so that the exponent laws come from Mathlib's binomial series. The correspondence is:
 \begin{center}
 \begin{tabular}{ll}
 Lemma~\ref{lem:binom} & \texttt{choose\_mul\_sub}\\
@@ -266,7 +271,7 @@ Lemma~\ref{lem:mult} & \texttt{good\_mul}\\
 Lemma~\ref{lem:single} & \texttt{good\_S}\\
 Theorem~\ref{thm:main} & \texttt{cyclo\_jacobsthal}, \texttt{cyclo\_vanish}\\
 Corollary~\ref{cor:diag} & \texttt{bala\_conj2}\\
-Corollary (A228960) & \texttt{A228960\_supercong}\\
+Corollary~\ref{cor:A228960} & \texttt{A228960\_supercong}\\
 Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
 \texttt{A13230}$\{3,4,5\}$\texttt{\_supercong}
 \end{tabular}
