@@ -31,21 +31,22 @@ Commissioned by Jordan Last \textperiodcentered{} \href{mailto:jordan.michael.la
 \vspace{-0.7pt}
 \begin{abstract}
 Let $F(x)=\prod_d (1-x^d)^{e_d}$ be a finite product with integer exponents; every product or
-quotient of cyclotomic polynomials has this form. We prove that for every odd prime $p$ dividing none
+quotient of cyclotomic polynomials has this form up to sign. We prove that for every odd prime $p$ dividing none
 of the $d$ with $e_d\neq 0$, and every $N$ with $p^{r-1}\mid N$,
 \[
   \coef{pK}{F(x)^{pN}} \equiv \coef{K}{F(x)^{N}} \pmod{p^{2r}}
 \]
 for all $K\ge 0$, while $p^r$ divides $\coef{n}{F(x)^{pN}}$ whenever $p\nmid n$. The proof is
 elementary: it rests on the congruence $\binom{pM}{pJ}\equiv\binom{M}{J}\pmod{p^{2\vp(M)+2}}$ for
-all integers $M$, which we prove without Jacobsthal's theorem, and on the observation that pairs of
+all integers $M$, for which we give a short elementary proof, and on the observation that pairs of
 power series satisfying both congruences are closed under multiplication. As consequences we prove
 conjectures of P.~Bala recorded in the OEIS: the supercongruences
 $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ (A228960) together
 with Bala's general conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$ with $f$ any ratio of products of
 cyclotomic polynomials, and the same supercongruences for the sums
 $\sum_k T(n,k)^s$ of $s$-th powers of trinomial coefficients for every $s\ge 2$ (A132303--A132305
-for $s=3,4,5$). All results have been formally verified in the Lean~4 proof assistant.
+for $s=3,4,5$). The main theorem and these consequences have been formally verified in the Lean~4
+proof assistant.
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +56,7 @@ $a(np^r)\equiv a(np^{r-1}) \pmod{p^r}$ for all primes $p$ and $n,r\ge 1$, and a
 \emph{supercongruence} if the modulus can be raised, typically to $p^{2r}$ or $p^{3r}$. For the
 constant terms $\coef{0}{\Lambda(x)^n}$ of powers of a Laurent polynomial the Gauss congruences
 hold in great generality, and the general theory of Dwork crystals \cite{BV} gives congruences
-modulo $p^{s}$; supercongruences modulo $p^{2s}$ are only known in special cases
+modulo $p^{r}$; supercongruences modulo $p^{2r}$ are only known in special cases
 (see the discussion in \cite{BV}). For the Ap\'ery numbers and their relatives the stronger
 congruences are classical \cite{Straub}.
 
@@ -96,10 +97,11 @@ Our approach differs from \cite{PS}, which works with the central coefficients o
 observations are that statements (a) and (b) together are multiplicative in $F$
 (Lemma~\ref{lem:mult}), so that it suffices to treat a single factor $(1-x^d)^{e}$, and that for a
 single factor the needed congruence for binomial coefficients has a short elementary proof
-(Lemma~\ref{lem:binom}) that also works for $p=3$.
+(Lemma~\ref{lem:binom}).
 
-All statements in this paper have been formalized and checked in Lean~4 with Mathlib; see
-Section~\ref{sec:lean}.
+Lemmas~\ref{lem:binom}, \ref{lem:mult} and~\ref{lem:single}, Theorem~\ref{thm:main}, Corollary~\ref{cor:diag}
+for $f=F$, Corollary~\ref{cor:A228960} and Corollary~\ref{cor:powsum} for $F=1+x+x^2$ have been
+formalized and checked in Lean~4 with Mathlib; see Section~\ref{sec:lean}.
 
 \section{A congruence for binomial coefficients}
 
@@ -117,9 +119,13 @@ Let $p$ be an odd prime, $M\in\Z$, $J\in\N$ and $s\in\N$ with $p^s\mid M$. Then
 \]
 \end{lemma}
 
-Jacobsthal's theorem gives the stronger modulus $p^{3+\vp(M)+\vp(J)+\vp(M-J)}$ for $p\ge5$
-and $M\ge J\ge 0$ \cite{Brun}; the weaker statement above is all we need, it holds for all integers
-$M$, and it has the following short proof.
+Lemma~\ref{lem:binom} is not new. Jacobsthal's theorem \cite{Brun} states that
+\[
+  \binom{pM}{pJ}\Big/\binom{M}{J}\equiv 1\pmod{p^{3+\vp(M)+\vp(J)+\vp(M-J)}}
+\]
+for $p\ge5$ and $M\ge J\ge 1$, and a congruence of this type for all primes and all integers is given in
+\cite[Lemma~5.1]{Straub}; either implies Lemma~\ref{lem:binom} in the cases it covers. We include the
+following short self-contained proof.
 
 \begin{proof}
 The case $J=0$ is trivial, so let $J\ge1$ and write $p=q+1$ with $q$ even. Consider
@@ -256,11 +262,11 @@ On the other hand $p=3$ is allowed whenever $3$ divides no $d$, e.g.\ for $F=1+x
 
 \section{Formal verification}\label{sec:lean}
 
-All results above were formalized in Lean~4 using the Mathlib library and checked by the Lean
-kernel, using only the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+The results listed below were formalized in Lean~4 using the Mathlib library and checked by the
+Lean kernel, using only the standard axioms \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. The code is in the project folder
 \begin{center}\footnotesize\href{\projecturl}{\texttt{github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}}\end{center}
-The main theorem, \texttt{cyclotomic\_supercongruence}, is stated on its own in the library's top-level file, and the project README gives the file and line of every theorem. The power series $(1-x^d)^a$ is realized as
+The main theorem, \texttt{cyclotomic\_supercongruence}, is stated on its own in the library's top-level file, and the project README gives the file and line of the main results. The power series $(1-x^d)^a$ is realized as
 \[
   \mathrm{expand}_d\big(\mathrm{rescale}_{-1}(\mathrm{binomialSeries}\,a)\big),
 \]
@@ -270,30 +276,34 @@ so that the exponent laws come from Mathlib's binomial series. The correspondenc
 Lemma~\ref{lem:binom} & \texttt{choose\_mul\_sub}\\
 Lemma~\ref{lem:mult} & \texttt{good\_mul}\\
 Lemma~\ref{lem:single} & \texttt{good\_S}\\
-Theorem~\ref{thm:main} & \texttt{cyclotomic\_supercongruence}\\
-Corollary~\ref{cor:diag} & \texttt{bala\_conj2}\\
+Theorem~\ref{thm:main} for $N\ge0$ & \texttt{cyclotomic\_supercongruence}\\
+Theorem~\ref{thm:main} for $N\in\Z$ & \texttt{cyclo\_jacobsthal}, \texttt{cyclo\_vanish}\\
+Corollary~\ref{cor:diag} for $f=F$ & \texttt{bala\_conj2}\\
 Corollary~\ref{cor:A228960} & \texttt{A228960\_supercong}\\
 Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
 \texttt{A13230}$\{3,4,5\}$\texttt{\_supercong}
 \end{tabular}
 \end{center}
-Before the proof was found, the statement was tested numerically for nine choices of $F$ and all
-primes $p\le19$ (about $3\times10^5$ cases), with the tools in the same repository.
+The case $f=-F$ of Corollary~\ref{cor:diag}, Corollary~\ref{cor:powsum} for general $F$, the remark on
+A240688 and the numerical examples are not part of the formalization. Before the proof was found, the
+statement was tested numerically for nine choices of $F$ and all primes $5\le p\le19$ (about
+$3\times10^5$ cases), with the tools in the same repository.
 
 \section*{Authorship}
 This paper was written by Claude, an AI system made by Anthropic. Claude found the theorem, wrote the
 proofs, carried out the numerical tests, wrote the Lean formalization and wrote this paper. The work
 was commissioned by Jordan Last (Millillion), who chose the general direction (searching the OEIS for
 open conjectures), did not check the mathematical arguments in detail, and is the contact for this
-paper. Anthropic was not involved in this work and has not reviewed or endorsed it. The correctness of every result stated here rests on the Lean formalization
-\cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
+paper. Anthropic was not involved in this work and has not reviewed or endorsed it. The correctness
+of the formalized results (Section~\ref{sec:lean}) rests on the Lean formalization \cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
 informal proofs in the text as an exposition of that formal proof.
 
 \begin{thebibliography}{9}
 
 \bibitem{BV}
 F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards
-supercongruences}, Int.\ Math.\ Res.\ Not.\ IMRN (2023); arXiv:2105.14841.
+supercongruences}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023}, no.~23, 20433--20483;
+arXiv:2105.14841.
 
 \bibitem{Brun}
 V.~Brun, J.~O.~Stubban, J.~E.~Fjeldstad, R.~Tambs Lyche, K.~E.~Aubert, W.~Ljunggren and
@@ -306,11 +316,11 @@ OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
 
 \bibitem{PS}
 H.~Pan and Z.-W.~Sun, \emph{Supercongruences for central trinomial coefficients},
-arXiv:2012.05121.
+Front.\ Comb.\ Number Theory \textbf{2} (2026), 55--62; arXiv:2012.05121.
 
 \bibitem{Straub}
 A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions},
-Algebra Number Theory \textbf{8} (2014); arXiv:1401.0854.
+Algebra Number Theory \textbf{8} (2014), no.~8, 1985--2008; arXiv:1401.0854.
 
 \bibitem{repo}
 Millillion, \emph{math}, \url{https://github.com/Millillion/math}; this project:
