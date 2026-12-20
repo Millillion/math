@@ -106,11 +106,14 @@ ones, Z.-W. Sun's open-conjecture lists, MathOverflow and Math.SE.
   - Pan & Sun, arXiv:2012.05121 (Front. Comb. Number Theory 2 (2026)): (T_{pn} − T_n)/(pn)² ∈ ℤ_p
     for p > 3, i.e. F = 1+x+x², K = N, with a stronger result; gives A002426, A082758, A168597.
   - Belbachir & Otmani, Rocky Mountain J. Math. 54 (2024) 943–953: a Jacobsthal-type congruence for
-    coefficients of (1+x+…+x^s)^n, confirming a conjecture of Mao (an off-diagonal special case).
+    coefficients of (1+x+…+x^s)^n, confirming Mao's conjecture, which is (a) for F = 1+x+x² with
+    p^(r−1) ∣ K. Full text is paywalled and was not read: it might also give (a) for all K for these
+    polynomials, and with it A132303–A132305. The paper says so.
   - The binomial lemma: implied by Jacobsthal's theorem and by Straub (2014), Lemma 5.1.
-- **Not found anywhere (the contribution):** (a) for arbitrary K and every F of this form; A228960
-  Conjecture 2 when p ∣ k; the A132303–A132305 supercongruences (and every s ≥ 3), which need (a)
-  off the diagonal.
+- **Not found anywhere (the contribution):** (a) for arbitrary K and general F; the A132303–A132305
+  supercongruences (and every s ≥ 3), whose proof uses (a) for all K (subject to the Belbachir–Otmani
+  caveat above); and an extension of A228960 Conjecture 2 to primes dividing k (Blanco Gómez already
+  settles the conjecture as Bala stated it).
 - **Non-trivial:** yes. The hypotheses are met by every ratio of cyclotomic products, the conclusion
   is checked on many examples, p^{2r} is attained, and the off-diagonal congruence is not a special
   case of the known diagonal results.

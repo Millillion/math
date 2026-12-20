@@ -42,4 +42,4 @@ description: Rules and checks for Lean code and papers in this repo. Use when wr
 > the mathematical arguments in detail, and is the contact for this paper. Anthropic was not involved
 > in this work and has not reviewed or endorsed it. The correctness of the formalized results rests
 > on the Lean formalization, which has been checked mechanically by the Lean kernel; readers should
-> treat the informal proofs in the text as an exposition of that formal proof.
+> treat the informal proofs of the formalized results as an exposition of that formal proof.

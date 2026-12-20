@@ -39,15 +39,15 @@ of the $d$ with $e_d\neq 0$, and every $N$ with $p^{r-1}\mid N$,
 for all $K\ge 0$, while $p^r$ divides $\coef{n}{F(x)^{pN}}$ whenever $p\nmid n$. The proof is
 elementary: it rests on the congruence $\binom{pM}{pJ}\equiv\binom{M}{J}\pmod{p^{2\vp(M)+2}}$ for
 all integers $M$, for which we give a short elementary proof, and on the observation that pairs of
-power series satisfying both congruences are closed under multiplication. Part~(b) and the diagonal
-case $K=N$ of the congruence were obtained recently and independently by Blanco G\'omez, by a different
-method; the congruence for arbitrary $K$ appears to be new. As consequences we prove conjectures of
-P.~Bala recorded in the OEIS: the supercongruences
-$a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ (A228960) together
-with Bala's general conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$ with $f$ any ratio of products of
-cyclotomic polynomials, and the same supercongruences for the sums
-$\sum_k T(n,k)^s$ of $s$-th powers of trinomial coefficients for every $s\ge 2$ (A132303--A132305
-for $s=3,4,5$). The main theorem and these consequences have been formally verified in the Lean~4
+power series satisfying both congruences are closed under multiplication. The divisibility statement
+and the diagonal case $K=N$ of the congruence were obtained recently and independently by
+Blanco G\'omez, by a different method; the congruence for arbitrary $K$ appears to be new. As
+consequences we prove P.~Bala's conjectured supercongruences
+$a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for the sums $\sum_k T(n,k)^s$ of $s$-th powers of
+trinomial coefficients, for every $s\ge 2$ (A132303--A132305 for $s=3,4,5$ in the OEIS), and we
+extend Bala's conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$, with $f$ a ratio of products of cyclotomic
+polynomials (A228960), to every odd prime dividing none of the indices. The main theorem and these
+consequences for $f=F$ and for the trinomial power sums have been formally verified in the Lean~4
 proof assistant.
 \end{abstract}
 
@@ -78,15 +78,20 @@ In this note we prove all of them, as consequences of a single congruence for th
 array of $F(x)^N$ (Theorem~\ref{thm:main}).
 
 \emph{Prior work.} In a recent preprint \cite{BG}, Blanco G\'omez proves, by a transfer theorem for
-exponential transforms, the supercongruence $\coef{N}{F^N}\equiv\coef{N/p}{F^{N/p}}\pmod{p^{2\vp(N)}}$
-for the series $F$ considered here and every odd prime $p$ dividing none of the $d$; this is the
-diagonal case $K=N$ of Theorem~\ref{thm:main}(a), and his Lemma~2.2 contains
-Theorem~\ref{thm:main}(b). From it he deduces both of Bala's conjectures for A228960, Conjecture~2
-for primes $p\nmid 2k$ and $p$ dividing none of the indices. A Jacobsthal-type congruence for the
-coefficients of $(1+x+\dots+x^s)^n$, confirming a conjecture of Mao on trinomial coefficients, is
-proved in \cite{BO}. As far as we know, Theorem~\ref{thm:main}(a) for arbitrary $K$ is new, and
-so are its consequences Conjecture~2 of A228960 when $p\mid k$ and the conjectures for A132303,
-A132304 and A132305, which need the congruence off the diagonal.
+exponential transforms, that
+$\coef{M}{F^M}\equiv\coef{M/p}{F^{M/p}}\pmod{p^{2\vp(M)}}$ for the series $F$ considered here, every
+odd prime $p$ dividing none of the $d$ and every $M$ divisible by $p$; this is the diagonal case
+$K=N$ of Theorem~\ref{thm:main}(a), and his Lemma~2.2 gives Theorem~\ref{thm:main}(b). From it he
+deduces both of Bala's conjectures for A228960, the second for primes $p\nmid k$ dividing none of the
+indices, which settles it as stated. Belbachir and Otmani \cite{BO} prove a Jacobsthal-type
+supercongruence for the coefficients of $(1+x+\dots+x^s)^n$ and deduce Mao's conjecture
+$\binom{np^r}{kp^r}_2\equiv\binom{np^{r-1}}{kp^{r-1}}_2\pmod{p^{2r}}$ for the trinomial coefficients,
+which is the case $F=1+x+x^2$, $p^{r-1}\mid K$ of Theorem~\ref{thm:main}(a); we have not been able to
+see the full text of \cite{BO} and cannot rule out that it also gives Theorem~\ref{thm:main}(a) for
+arbitrary $K$ for these polynomials. As far as we know, Theorem~\ref{thm:main}(a) for arbitrary $K$
+and general $F$ is new; Corollary~\ref{cor:diag} extends Bala's Conjecture~2 to the primes dividing
+$k$; and we found no earlier proof of the conjectures for A132303--A132305, whose proof below uses
+Theorem~\ref{thm:main}(a) for all $K$.
 
 \begin{theorem}\label{thm:main}
 Let $D$ be a finite set of positive integers, $e\colon D\to\Z$, and
@@ -299,7 +304,7 @@ Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
 \end{center}
 The case $f=-F$ of Corollary~\ref{cor:diag}, Corollary~\ref{cor:powsum} for general $F$, the remark on
 A240688 and the numerical examples are not part of the formalization. Before the proof was found, the
-statement was tested numerically for nine choices of $F$ and all primes $5\le p\le19$ (about
+statement was tested numerically for nine choices of $F$, all primes $5\le p\le19$ satisfying the hypothesis and all $N\ge1$ with $Np\le400$ (about
 $3\times10^5$ cases), with the tools in the same repository.
 
 \section*{Authorship}
@@ -309,7 +314,7 @@ was commissioned by Jordan Last (Millillion), who chose the general direction (s
 open conjectures), did not check the mathematical arguments in detail, and is the contact for this
 paper. Anthropic was not involved in this work and has not reviewed or endorsed it. The correctness
 of the formalized results (Section~\ref{sec:lean}) rests on the Lean formalization \cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
-informal proofs in the text as an exposition of that formal proof.
+informal proofs of the formalized results as an exposition of that formal proof.
 
 \begin{thebibliography}{9}
 
@@ -320,7 +325,7 @@ arXiv:2105.14841.
 
 \bibitem{BO}
 H.~Belbachir and Y.~Otmani, \emph{Supercongruences concerning bisnomial coefficients}, Rocky
-Mountain J.\ Math.\ \textbf{54} (2024), no.~4, 943--953.
+Mountain J.\ Math.\ \textbf{54} (2024), no.~4, 943--953, doi:10.1216/rmj.2024.54.943.
 
 \bibitem{BG}
 R.~Blanco G\'omez, \emph{Exponential transforms and supercongruences: an order-two transfer
