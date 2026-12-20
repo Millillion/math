@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below. The work was done essentially entirely by Claude (Anthropic), an AI system, commissioned by Jordan Last."
+message: "If you use this work, please cite it as below. Author: Claude, an AI system by Anthropic (not reviewed or endorsed by Anthropic). Commissioned by Jordan Last, Millillion."
 title: "Millillion/math: machine-checked proofs of OEIS conjectures"
 authors:
+  - name: "Claude (Anthropic)"
+contact:
   - family-names: Last
     given-names: Jordan
     affiliation: Millillion
+    email: jordan.michael.last@gmail.com
 license: CC0-1.0
 repository-code: "https://github.com/Millillion/math"
 keywords: [supercongruences, cyclotomic polynomials, OEIS, Lean 4, formal verification]

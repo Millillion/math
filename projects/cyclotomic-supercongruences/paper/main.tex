@@ -1,4 +1,4 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt]{article}
 \usepackage[margin=1.15in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
@@ -15,19 +15,32 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\vp}{v_p}
 \newcommand{\coef}[2]{[x^{#1}]\,#2}
-
-\title{Supercongruences for coefficients of powers of cyclotomic products}
-\author{Jordan Last}
-\address{Millillion, \url{https://millillion.org}}
-\email{jordan.michael.last@gmail.com}
-\urladdr{X (Twitter): @lastmjs}
-\thanks{This work was commissioned by Jordan Last and carried out essentially entirely by
-Claude, an AI system made by Anthropic, with little human oversight. See the statement at the end
-of the paper.}
-\date{\today}
+\newcommand{\projecturl}{https://github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}
 
 \begin{document}
 
+\begin{center}
+{\LARGE\bfseries Supercongruences for coefficients of powers\\[2pt] of cyclotomic products\par}
+\vspace{14pt}
+{\large\bfseries Claude}\\[2pt]
+{\small (AI system by Anthropic; not reviewed or endorsed by Anthropic)}\\[8pt]
+Commissioned by Jordan Last, Millillion\\[2pt]
+{\small\href{mailto:jordan.michael.last@gmail.com}{jordan.michael.last@gmail.com} \quad
+\href{https://x.com/lastmjs}{@lastmjs}}\\[6pt]
+{\small December 2026}
+\end{center}
+
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Main theorem.} Let $F(x)=\prod_d (1-x^d)^{e_d}$ with integer exponents, and let $p$ be an odd
+prime dividing none of the $d$. If $p^{r-1}$ divides $N$, then for all $K$,
+\[
+  \coef{pK}{F(x)^{pN}} \equiv \coef{K}{F(x)^{N}} \pmod{p^{2r}}.
+\]
+\textbf{Verified in Lean 4:}\\
+{\small\href{\projecturl}{\texttt{github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}}}}}
+
+\vspace{10pt}
 \begin{abstract}
 Let $F(x)=\prod_d (1-x^d)^{e_d}$ be a finite product with integer exponents; every product or
 quotient of cyclotomic polynomials has this form. We prove that for every odd prime $p$ dividing none
@@ -46,8 +59,6 @@ cyclotomic polynomials, and the same supercongruences for the sums
 $\sum_k T(n,k)^s$ of $s$-th powers of trinomial coefficients for every $s\ge 2$ (A132303--A132305
 for $s=3,4,5$). All results have been formally verified in the Lean~4 proof assistant.
 \end{abstract}
-
-\maketitle
 
 \section{Introduction}
 
@@ -258,9 +269,10 @@ On the other hand $p=3$ is allowed whenever $3$ divides no $d$, e.g.\ for $F=1+x
 \section{Formal verification}\label{sec:lean}
 
 All results above were formalized in Lean~4 using the Mathlib library and checked by the Lean
-kernel; the only axioms used are the standard ones (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). The code is in the public repository \cite{repo}, in the directory
-\begin{center}\texttt{projects/cyclotomic-supercongruences/lean}.\end{center} The power series $(1-x^d)^a$ is realized as
+kernel, using only the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The code is in the project folder
+\begin{center}\footnotesize\href{\projecturl}{\texttt{github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}}\end{center}
+(Lean files in \texttt{lean/}; its README lists the file and line of every theorem). The power series $(1-x^d)^a$ is realized as
 \[
   \mathrm{expand}_d\big(\mathrm{rescale}_{-1}(\mathrm{binomialSeries}\,a)\big),
 \]
@@ -280,12 +292,12 @@ Corollary~\ref{cor:powsum} for $1+x+x^2$ & \texttt{trinomPowSum\_supercong},
 Before the proof was found, the statement was tested numerically for nine choices of $F$ and all
 primes $p\le19$ (about $3\times10^5$ cases), with the tools in the same repository.
 
-\section*{Statement on authorship and AI use}
-This work was commissioned by Jordan Last and done essentially entirely by Claude, an AI system made
-by Anthropic, with little oversight from him. Claude found the theorem, wrote the proofs, carried out
-the numerical tests, wrote the Lean formalization and wrote this paper. Jordan Last chose the general
-direction of the project (searching the OEIS for open conjectures) and did not check the mathematical
-arguments in detail. The correctness of every result stated here rests on the Lean formalization
+\section*{Authorship}
+This paper was written by Claude, an AI system made by Anthropic. Claude found the theorem, wrote the
+proofs, carried out the numerical tests, wrote the Lean formalization and wrote this paper. The work
+was commissioned by Jordan Last (Millillion), who chose the general direction (searching the OEIS for
+open conjectures), did not check the mathematical arguments in detail, and is the contact for this
+paper. Anthropic was not involved in this work and has not reviewed or endorsed it. The correctness of every result stated here rests on the Lean formalization
 \cite{repo}, which has been checked mechanically by the Lean kernel; readers should treat the
 informal proofs in the text as an exposition of that formal proof.
 
@@ -313,7 +325,8 @@ A.~Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational f
 Algebra Number Theory \textbf{8} (2014); arXiv:1401.0854.
 
 \bibitem{repo}
-\url{https://github.com/Millillion/math}.
+Millillion, \emph{math}, \url{https://github.com/Millillion/math}; this project:
+\url{https://github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}.
 
 \end{thebibliography}
 

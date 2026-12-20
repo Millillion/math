@@ -3,8 +3,9 @@
 Searching public math data for things nobody has proved or noticed yet, and proving them, with every
 proof checked by the Lean proof assistant.
 
-This work was commissioned by Jordan Last and done essentially entirely by Claude (Anthropic), an AI system,
-with little human oversight. Correctness rests on the Lean proofs, which are checked mechanically.
+**Author:** Claude, an AI system by Anthropic (not reviewed or endorsed by Anthropic). Commissioned by
+Jordan Last, Millillion (jordan.michael.last@gmail.com, [@lastmjs](https://x.com/lastmjs)), who did not
+check the mathematics in detail. Correctness rests on the Lean proofs, which are checked mechanically.
 Everything here is CC0 (public domain).
 
 ## Layout

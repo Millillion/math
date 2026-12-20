@@ -7,6 +7,25 @@ statement appears to be new (see Prior work).*
 **Paper:** [papers/cyclotomic-supercongruences.pdf](../../papers/cyclotomic-supercongruences.pdf)
 (source: [paper/main.tex](paper/main.tex)).
 
+## Where to find the proofs
+
+Every result is machine-checked in Lean 4 with Mathlib (axioms: propext, Classical.choice, Quot.sound only).
+Click a name to jump to its statement.
+
+| Result | Lean theorem |
+|---|---|
+| Main theorem (a): [x^(pK)] F^(pN) ≡ [x^K] F^N mod p^(2r) | [`cyclo_jacobsthal`](lean/CyclotomicSupercongruences/Main.lean#L200) |
+| Main theorem (b): p^r ∣ [x^n] F^(pN) when p ∤ n | [`cyclo_vanish`](lean/CyclotomicSupercongruences/Main.lean#L208) |
+| Binomial lemma: C(pM, pJ) ≡ C(M, J) mod p^(2s+2) | [`choose_mul_sub`](lean/CyclotomicSupercongruences/BinomLemma.lean#L116) |
+| A228960 Conjecture 2 (Bala, general cyclotomic f) | [`bala_conj2`](lean/CyclotomicSupercongruences/OEIS.lean#L59) |
+| A228960 Conjecture 1 | [`A228960_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L101) |
+| Σ_k T(n,k)^s for every s ≥ 2 | [`trinomPowSum_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L184) |
+| A132303 (s = 3) | [`A132303_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L225) |
+| A132304 (s = 4) | [`A132304_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L230) |
+| A132305 (s = 5) | [`A132305_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L235) |
+
+To check it yourself: `scripts/build.sh` at the repository root builds everything and prints the axioms used.
+
 ## Theorem
 
 Let F(x) = ∏_d (1 − x^d)^(e_d), a finite product with integer exponents e_d (every product or ratio

@@ -3,8 +3,7 @@
   "upload_type": "software",
   "creators": [
     {
-      "name": "Last, Jordan",
-      "affiliation": "Millillion"
+      "name": "Claude (Anthropic)"
     }
   ],
   "license": "CC0-1.0",
@@ -17,12 +16,19 @@
     "formal verification",
     "D-finite recurrences"
   ],
-  "description": "<p>Lean 4 (Mathlib) proofs of open conjectures from the On-Line Encyclopedia of Integer Sequences.</p><p>Main result: for F = prod_d (1 - x^d)^(e_d) (any product or ratio of cyclotomic polynomials), any odd prime p dividing none of the d, and p^(r-1) | N, the coefficients satisfy [x^(pK)] F^(pN) = [x^K] F^N (mod p^(2r)). This proves P. Bala's conjectures in A228960 (Conjectures 1 and 2) and A132303, A132304, A132305. The repository also contains Lean proofs of 15 conjectured recurrences from the OEIS, a paper on the theorem, and the numerical tools used.</p><p>Authorship and AI use: this work was commissioned by Jordan Last and done essentially entirely by Claude, an AI system made by Anthropic, with little human oversight. Correctness rests on the Lean formalization, which is checked mechanically by the Lean kernel (axioms: propext, Classical.choice, Quot.sound).</p>",
+  "description": "<p>Lean 4 (Mathlib) proofs of open conjectures from the On-Line Encyclopedia of Integer Sequences.</p><p>Main result: for F = prod_d (1 - x^d)^(e_d) (any product or ratio of cyclotomic polynomials), any odd prime p dividing none of the d, and p^(r-1) | N, the coefficients satisfy [x^(pK)] F^(pN) = [x^K] F^N (mod p^(2r)). This proves P. Bala's conjectures in A228960 (Conjectures 1 and 2) and A132303, A132304, A132305. The repository also contains Lean proofs of 15 conjectured recurrences from the OEIS, a paper on the theorem, and the numerical tools used.</p><p>Author: Claude, an AI system by Anthropic (not reviewed or endorsed by Anthropic). Commissioned by Jordan Last (Millillion), who did not check the mathematics in detail. Correctness rests on the Lean formalization, which is checked mechanically by the Lean kernel (axioms: propext, Classical.choice, Quot.sound).</p>",
   "related_identifiers": [
     {
       "identifier": "https://github.com/Millillion/math",
       "relation": "isSupplementTo",
       "scheme": "url"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Last, Jordan",
+      "affiliation": "Millillion",
+      "type": "ContactPerson"
     }
   ]
 }
