@@ -1,6 +1,6 @@
 # Cyclotomic supercongruences
 
-*Status: **proved in Lean** (`lean/CyclotomicSupercongruences/`, axioms propext, Classical.choice, Quot.sound only),
+*Status: **proved in Lean** (`lean/`, axioms propext, Classical.choice, Quot.sound only),
 plus numerical verification (about 300,000 cases, no failures). The central trinomial special case is due to Pan & Sun; the general
 statement appears to be new (see Prior work).*
 
@@ -14,15 +14,15 @@ Click a name to jump to its statement.
 
 | Result | Lean theorem |
 |---|---|
-| Main theorem (a): [x^(pK)] F^(pN) ≡ [x^K] F^N mod p^(2r) | [`cyclo_jacobsthal`](lean/CyclotomicSupercongruences/Main.lean#L200) |
-| Main theorem (b): p^r ∣ [x^n] F^(pN) when p ∤ n | [`cyclo_vanish`](lean/CyclotomicSupercongruences/Main.lean#L208) |
-| Binomial lemma: C(pM, pJ) ≡ C(M, J) mod p^(2s+2) | [`choose_mul_sub`](lean/CyclotomicSupercongruences/BinomLemma.lean#L116) |
-| A228960 Conjecture 2 (Bala, general cyclotomic f) | [`bala_conj2`](lean/CyclotomicSupercongruences/OEIS.lean#L59) |
-| A228960 Conjecture 1 | [`A228960_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L101) |
-| Σ_k T(n,k)^s for every s ≥ 2 | [`trinomPowSum_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L184) |
-| A132303 (s = 3) | [`A132303_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L225) |
-| A132304 (s = 4) | [`A132304_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L230) |
-| A132305 (s = 5) | [`A132305_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L235) |
+| Main theorem (statement only) | [`cyclotomic_supercongruence`](lean/CyclotomicSupercongruences.lean#L22) |
+| Its proof | [`cyclotomic_supercongruence_proof`](lean/CyclotomicSupercongruences/Proof/Theorem.lean#L15) |
+| Binomial lemma: C(pM, pJ) ≡ C(M, J) mod p^(2s+2) | [`choose_mul_sub`](lean/CyclotomicSupercongruences/Proof/BinomialLemma.lean#L116) |
+| A228960 Conjecture 2 (Bala, general cyclotomic f) | [`bala_conj2`](lean/CyclotomicSupercongruences/OEIS.lean#L24) |
+| A228960 Conjecture 1 | [`A228960_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L66) |
+| Σ_k T(n,k)^s for every s ≥ 2 | [`trinomPowSum_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L149) |
+| A132303 (s = 3) | [`A132303_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L190) |
+| A132304 (s = 4) | [`A132304_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L195) |
+| A132305 (s = 5) | [`A132305_supercong`](lean/CyclotomicSupercongruences/OEIS.lean#L200) |
 
 To check it yourself: `scripts/build.sh` at the repository root builds everything and prints the axioms used.
 
@@ -117,9 +117,9 @@ theorem predicts.
 
 | Statement | Lean name | File |
 |---|---|---|
-| C(pM, pJ) ≡ C(M, J) mod p^(2s+2) when p^s ∣ M | `choose_mul_sub` | `BinomLemma.lean` |
-| Theorem (a) | `cyclo_jacobsthal` | `Main.lean` |
-| Theorem (b) | `cyclo_vanish` | `Main.lean` |
+| C(pM, pJ) ≡ C(M, J) mod p^(2s+2) when p^s ∣ M | `choose_mul_sub` | `Proof/BinomialLemma.lean` |
+| Theorem (a) | `cyclo_jacobsthal` | `Proof/GoodPairs.lean` |
+| Theorem (b) | `cyclo_vanish` | `Proof/GoodPairs.lean` |
 | A228960 Conjecture 2 (general cyclotomic f, any k, m) | `bala_conj2` | `OEIS.lean` |
 | A228960 Conjecture 1 | `A228960_supercong` | `OEIS.lean` |
 | Σ_k T(n,k)^s, every s ≥ 2 | `trinomPowSum_supercong` | `OEIS.lean` |
