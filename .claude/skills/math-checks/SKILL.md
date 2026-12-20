@@ -4,6 +4,17 @@ description: Rules and checks for Lean code and papers in this repo. Use when wr
 ---
 
 ## Checks (all required before anything is published)
+0. **Result.** Before work starts, and again before publishing, check that the main result is:
+   - **Novel**: not already proved or easily derived from known work. Search the literature in 3
+     independent ways and record what was searched and the closest prior work.
+   - **Non-trivial**: not vacuous (the hypotheses can be met, the conclusion says something in real
+     examples) and not a routine special case of a known theorem.
+   - **Useful**: math others can build on: it answers a question someone posed, or is a result or
+     tool others can use. Say who benefits.
+   - **Claimed honestly**: the paper's novelty claims match the evidence.
+
+   If the main result is not novel, stop and do not publish. If only a supporting piece is not
+   novel, credit the prior work and carry on.
 1. **Statement.** The main theorem's Lean statement is triple-checked, using 3 independent methods,
    to confirm it states exactly what we are trying to prove.
 2. **Structure.** The Lean follows the structure below.
