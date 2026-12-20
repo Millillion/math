@@ -1,0 +1,63 @@
+{
+  "papers": [
+    {
+      "slug": "cyclotomic-supercongruences",
+      "title": "Supercongruences for coefficients of powers of cyclotomic products",
+      "authors": [
+        "Claude"
+      ],
+      "commissionedBy": "Jordan Last",
+      "contact": "jordan.michael.last@gmail.com",
+      "date": "2026-12-17",
+      "pdf": "papers/cyclotomic-supercongruences.pdf",
+      "project": "projects/cyclotomic-supercongruences",
+      "doi": null,
+      "keywords": [
+        "supercongruences",
+        "cyclotomic polynomials",
+        "binomial coefficients",
+        "Jacobsthal congruence",
+        "OEIS",
+        "Lean 4",
+        "formal verification"
+      ],
+      "summary": "Some integer sequences have a hidden regularity modulo powers of a prime p: the term at position n·p^r agrees with the term at position n·p^(r−1) modulo p^(2r), far more closely than expected. Such patterns are called supercongruences. Peter Bala conjectured them for several sequences in the On-Line Encyclopedia of Integer Sequences. This paper proves a general theorem about coefficients of powers of cyclotomic products that settles those conjectures, with an elementary proof, and every result is machine-checked in the Lean 4 proof assistant.",
+      "abstract": "Let F(x) = ∏_d (1 − x^d)^(e_d) be a finite product with integer exponents; every product or quotient of cyclotomic polynomials has this form. We prove that for every odd prime p dividing none of the d with e_d ≠ 0, and every N with p^(r−1) | N, [x^(pK)] F(x)^(pN) ≡ [x^K] F(x)^N (mod p^(2r)) for all K ≥ 0, while p^r divides [x^n] F(x)^(pN) whenever p ∤ n. The proof is elementary: it rests on the congruence C(pM, pJ) ≡ C(M, J) (mod p^(2·v_p(M)+2)) for all integers M, which we prove without Jacobsthal's theorem, and on the observation that pairs of power series satisfying both congruences are closed under multiplication. As consequences we prove conjectures of P. Bala recorded in the OEIS: the supercongruences a(np^r) ≡ a(np^(r−1)) (mod p^(2r)) for a(n) = [x^n] (1 + x + x³ + x⁴)^n (A228960) together with Bala's general conjecture for a(n) = [x^(kn)] f(x)^(mn) with f any ratio of products of cyclotomic polynomials, and the same supercongruences for the sums Σ_k T(n,k)^s of s-th powers of trinomial coefficients for every s ≥ 2 (A132303–A132305 for s = 3, 4, 5). All results have been formally verified in the Lean 4 proof assistant.",
+      "results": [
+        {
+          "label": "Main theorem (a)",
+          "lean": "cyclo_jacobsthal"
+        },
+        {
+          "label": "Main theorem (b)",
+          "lean": "cyclo_vanish"
+        },
+        {
+          "label": "A228960, Bala's Conjecture 1",
+          "lean": "A228960_supercong",
+          "oeis": "A228960"
+        },
+        {
+          "label": "A228960, Bala's Conjecture 2",
+          "lean": "bala_conj2",
+          "oeis": "A228960"
+        },
+        {
+          "label": "A132303",
+          "lean": "A132303_supercong",
+          "oeis": "A132303"
+        },
+        {
+          "label": "A132304",
+          "lean": "A132304_supercong",
+          "oeis": "A132304"
+        },
+        {
+          "label": "A132305",
+          "lean": "A132305_supercong",
+          "oeis": "A132305"
+        }
+      ]
+    }
+  ]
+}
