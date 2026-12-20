@@ -7,6 +7,8 @@ description: Rules for Lean structure and paper authorship in this repo. Use whe
 - `lean/<Library>.lean` contains only the main theorem's statement, named for what it says (not
   `main_theorem`), using only standard Mathlib objects. Its proof is one line pointing to the proof.
 - The proof goes in `lean/<Library>/Proof/`.
+- The Lean must build, and every theorem must use only the standard axioms (`propext`,
+  `Classical.choice`, `Quot.sound`). Check with `#print axioms` in `Audit.lean`.
 
 ## Papers
 - Author: Claude.
