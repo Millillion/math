@@ -1,4 +1,5 @@
 import CyclotomicSupercongruences
+import CyclotomicSupercongruences.OEIS
 import OeisRecurrences
 #print axioms OeisRecurrences.A097332_recurrence
 #print axioms OeisRecurrences.A103973_recurrence
@@ -15,12 +16,13 @@ import OeisRecurrences
 #print axioms OeisRecurrences.A247173_recurrence
 #print axioms OeisRecurrences.A261196_recurrence
 #print axioms OeisRecurrences.A292461_recurrence
-#print axioms CycloJacobsthal.choose_mul_sub
-#print axioms CycloJacobsthal.cyclo_jacobsthal
-#print axioms CycloJacobsthal.cyclo_vanish
-#print axioms CycloJacobsthal.bala_conj2
-#print axioms CycloJacobsthal.A228960_supercong
-#print axioms CycloJacobsthal.trinomPowSum_supercong
-#print axioms CycloJacobsthal.A132303_supercong
-#print axioms CycloJacobsthal.A132304_supercong
-#print axioms CycloJacobsthal.A132305_supercong
+#print axioms cyclotomic_supercongruence
+#print axioms CyclotomicSupercongruences.choose_mul_sub
+#print axioms CyclotomicSupercongruences.cyclo_jacobsthal
+#print axioms CyclotomicSupercongruences.cyclo_vanish
+#print axioms CyclotomicSupercongruences.bala_conj2
+#print axioms CyclotomicSupercongruences.A228960_supercong
+#print axioms CyclotomicSupercongruences.trinomPowSum_supercong
+#print axioms CyclotomicSupercongruences.A132303_supercong
+#print axioms CyclotomicSupercongruences.A132304_supercong
+#print axioms CyclotomicSupercongruences.A132305_supercong

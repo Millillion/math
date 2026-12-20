@@ -13,7 +13,7 @@ coefficient of `Q` to be divisible by `pJ`, and `J C(M,J) = M C(M-1,J-1)` finish
 
 open Finset Polynomial
 
-namespace CycloJacobsthal
+namespace CyclotomicSupercongruences
 
 lemma fact_mul_choose (M : ℤ) (n : ℕ) :
     (n.factorial : ℤ) * Ring.choose M n = ∏ j ∈ range n, (M - j) := by
@@ -183,4 +183,4 @@ theorem choose_mul_sub (q : ℕ) (hq : Even q) (hp : (q + 1).Prime) (M : ℤ) (J
     exact ((hpz.coprime_iff_not_dvd).mpr (Qp_zero_not_dvd q (J + 1) hp)).pow_left
   exact hcop.dvd_of_dvd_mul_left hdvd
 
-end CycloJacobsthal
+end CyclotomicSupercongruences

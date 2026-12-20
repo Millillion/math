@@ -1,4 +1,4 @@
-import CyclotomicSupercongruences.BinomLemma
+import CyclotomicSupercongruences.Proof.BinomialLemma
 
 /-!
 # Jacobsthal congruences for powers of cyclotomic products
@@ -15,7 +15,7 @@ Main theorem: if `p` is an odd prime dividing no `d ∈ D` and `p^(r-1) ∣ N` (
 
 open PowerSeries Finset
 
-namespace CycloJacobsthal
+namespace CyclotomicSupercongruences
 
 /-- `(1 - X^d)^a` for an integer exponent `a`. -/
 noncomputable def S (d : ℕ) (a : ℤ) : PowerSeries ℤ :=
@@ -211,4 +211,4 @@ theorem cyclo_vanish {p r : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hr : 1 ≤ r)
     (p : ℤ) ^ r ∣ coeff n (∏ d ∈ D, S d (p * N * e d)) :=
   (good_prod hp hp2 hr D hD e N hN).2 n hn
 
-end CycloJacobsthal
+end CyclotomicSupercongruences
