@@ -22,23 +22,11 @@
 \begin{center}
 {\LARGE\bfseries Supercongruences for coefficients of powers\\[2pt] of cyclotomic products\par}
 \vspace{14pt}
-{\large\bfseries Claude}\\[2pt]
-{\small (AI system by Anthropic; not reviewed or endorsed by Anthropic)}\\[8pt]
-Commissioned by Jordan Last, Millillion\\[2pt]
-{\small\href{mailto:jordan.michael.last@gmail.com}{jordan.michael.last@gmail.com} \quad
-\href{https://x.com/lastmjs}{@lastmjs}}\\[6pt]
+{\large\bfseries Claude}\\[6pt]
+Commissioned by Jordan Last\\[2pt]
+{\small\href{mailto:jordan.michael.last@gmail.com}{jordan.michael.last@gmail.com}}\\[6pt]
 {\small December 2026}
 \end{center}
-
-\vspace{6pt}
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
-\textbf{Main theorem.} Let $F(x)=\prod_d (1-x^d)^{e_d}$ with integer exponents, and let $p$ be an odd
-prime dividing none of the $d$. If $p^{r-1}$ divides $N$, then for all $K$,
-\[
-  \coef{pK}{F(x)^{pN}} \equiv \coef{K}{F(x)^{N}} \pmod{p^{2r}}.
-\]
-\textbf{Verified in Lean 4:}\\
-{\small\href{\projecturl}{\texttt{github.com/Millillion/math/tree/main/projects/cyclotomic-supercongruences}}}}}
 
 \vspace{10pt}
 \begin{abstract}
@@ -57,7 +45,8 @@ $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ (A
 with Bala's general conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$ with $f$ any ratio of products of
 cyclotomic polynomials, and the same supercongruences for the sums
 $\sum_k T(n,k)^s$ of $s$-th powers of trinomial coefficients for every $s\ge 2$ (A132303--A132305
-for $s=3,4,5$). All results have been formally verified in the Lean~4 proof assistant.
+for $s=3,4,5$). All results have been formally verified in the Lean~4 proof assistant:
+\href{\projecturl}{\texttt{github.com/Millillion/math}}.
 \end{abstract}
 
 \section{Introduction}
