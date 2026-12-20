@@ -10,7 +10,7 @@ The theorem proved in this project, stated with standard Mathlib objects only. T
 `F` is a power series with integer coefficients equal to
 `∏_{d ∈ D} (1 - x^d)^(a d) / ∏_{d ∈ D} (1 - x^d)^(b d)`, written without division as
 `F * ∏ (1 - x^d)^(b d) = ∏ (1 - x^d)^(a d)`. Every product or quotient of cyclotomic polynomials
-has this form.
+has this form up to sign.
 -/
 
 open PowerSeries Finset

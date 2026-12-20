@@ -4,7 +4,7 @@ import CyclotomicSupercongruences.Proof.Series
 # Consequences for OEIS conjectures of Peter Bala
 
 * `bala_conj2`: Conjecture 2 of A228960 — for `f = ∏_d (1 - x^d)^(e d)` (every ratio of products of
-  cyclotomic polynomials has this form), `a(n) = [x^(k n)] f^(m n)` satisfies
+  cyclotomic polynomials has this form up to sign), `a(n) = [x^(k n)] f^(m n)` satisfies
   `a(n p^r) ≡ a(n p^(r-1)) (mod p^(2r))` for every odd prime `p` dividing none of the `d`.
 * `A228960_supercong`: Conjecture 1 of A228960, `a(n) = [x^n] (1 + x + x^3 + x^4)^n`, `p ≥ 5`.
 * `trinomPowSum_supercong`: for every `s ≥ 2`, `a(n) = Σ_{k=0}^{2n} T(n,k)^s`

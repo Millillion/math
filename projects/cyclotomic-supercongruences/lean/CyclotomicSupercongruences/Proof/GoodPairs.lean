@@ -6,7 +6,7 @@ import CyclotomicSupercongruences.Proof.BinomialLemma
 `S d a` is the power series `(1 - X^d)^a` for `a : ℤ`, defined by its coefficients
 `[x^(d j)] = (-1)^j C(a, j)`. For a finite set `D` of indices and exponents `e`,
 `∏_{d ∈ D} S d (N * e d)` is `F^N` with `F = ∏ (1 - X^d)^(e d)` (any product or ratio of
-cyclotomic polynomials has this form).
+cyclotomic polynomials has this form up to sign).
 
 Main theorem: if `p` is an odd prime dividing no `d ∈ D` and `p^(r-1) ∣ N` (`r ≥ 1`), then
 * `[x^(pK)] F^(pN) ≡ [x^K] F^N (mod p^(2r))` for all `K`, and
