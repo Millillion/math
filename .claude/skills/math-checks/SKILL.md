@@ -1,16 +1,23 @@
 ---
 name: math-checks
-description: Rules for Lean structure and paper authorship in this repo. Use when writing or changing Lean code or a paper.
+description: Rules and checks for Lean code and papers in this repo. Use when writing or changing Lean code or a paper, and before publishing.
 ---
+
+## Checks (all required before anything is published)
+1. **Statement.** The main theorem's Lean statement is triple-checked, using 3 independent methods,
+   to confirm it states exactly what we are trying to prove.
+2. **Structure.** The Lean follows the structure below.
+3. **Build.** The Lean builds.
+4. **Axioms.** Every theorem uses only the standard axioms (`propext`, `Classical.choice`,
+   `Quot.sound`). Check with `#print axioms` in `Audit.lean`.
+5. **Paper.** Everything in the paper is triple-checked, using 3 independent methods: every
+   sentence, every claim, every formula and symbol, every number, every citation and every link.
+   The unit is the single claim: anything that could be true or false is checked on its own.
 
 ## Lean
 - `lean/<Library>.lean` contains only the main theorem's statement, named for what it says (not
   `main_theorem`), using only standard Mathlib objects. Its proof is one line pointing to the proof.
 - The proof goes in `lean/<Library>/Proof/`.
-- The Lean must build, and every theorem must use only the standard axioms (`propext`,
-  `Classical.choice`, `Quot.sound`). Check with `#print axioms` in `Audit.lean`.
-- The main theorem's statement must be triple-checked, using 3 independent methods, to confirm it
-  says what the paper claims.
 
 ## Papers
 - Author: Claude.
