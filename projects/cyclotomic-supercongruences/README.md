@@ -91,20 +91,34 @@ For odd p not dividing any d (for F involving 1+x+x² this means p ≥ 5; otherw
   those dividing a cyclotomic index. It also settles **A240688** (F = (1+x+x²+x³)/(1−x²)) and re-proves
   **A246437** (a(n) = ((−1)^n + central trinomial coefficient)/2), whose congruence already follows from Pan–Sun.
 
-## Prior work (literature check, 2026-12-16)
+## Novelty check (check 0, 2026-12-20)
 
-- **Already known: the central trinomial case.** Pan & Sun, "Supercongruences for central trinomial
-  coefficients", arXiv:2012.05121 (Front. Comb. Number Theory 2 (2026)). It proves
-  (T_{pn} − T_n)/(pn)² ∈ ℤ_p for p > 3. That is the case F = 1+x+x², K = N, with a stronger modulus.
-  It also covers A002426, A082758 (s = 2) and A168597, and so A246437, which is a combination of
-  central trinomials.
-- **Closest analogue.** Straub, Algebra & Number Theory 8 (2014), Lemma 5.3, arXiv:1401.0854. Same
-  "c(p^r n, pk) ≡ c(p^{r−1} n, k) mod p^{2r}" shape, but for a multinomial family.
-- **General theory.** Beukers–Vlasenko, Dwork crystals III (arXiv:2105.14841), covers mod p^s;
-  p^{2s} is known only in special cases.
-- **Not found anywhere: the general statement (a) for all K and all cyclotomic products, part (b),
-  power sums with s ≥ 3 (A132303–A132305), and A228960 and A240688.** OEIS lists these only as Bala's
-  open conjectures. Assessment: apparently new, moderate–high confidence.
+Three independent literature searches: (1) keyword search of arXiv, zbMATH, Semantic Scholar,
+Zenodo and the web; (2) the citation graph around Pan–Sun, Straub, Beukers–Vlasenko, Mellit–Vlasenko
+and Beukers–Houben–Straub (OpenAlex, Semantic Scholar); (3) the OEIS entries and about 200 related
+ones, Z.-W. Sun's open-conjecture lists, MathOverflow and Math.SE.
+
+- **Already known.**
+  - Blanco Gómez, "Exponential transforms and supercongruences…", Zenodo preprint, Oct 2026,
+    doi:10.5281/zenodo.23429107 (not peer reviewed). Theorem A with Lemma 3.2(a) gives the
+    diagonal case K = N of (a) for every odd p dividing no d; Lemma 2.2 gives (b); Corollary 3.3
+    proves A228960 Conjectures 1 and 2 (Conjecture 2 for p ∤ 2k·P). The OEIS does not yet record it.
+  - Pan & Sun, arXiv:2012.05121 (Front. Comb. Number Theory 2 (2026)): (T_{pn} − T_n)/(pn)² ∈ ℤ_p
+    for p > 3, i.e. F = 1+x+x², K = N, with a stronger result; gives A002426, A082758, A168597.
+  - Belbachir & Otmani, Rocky Mountain J. Math. 54 (2024) 943–953: a Jacobsthal-type congruence for
+    coefficients of (1+x+…+x^s)^n, confirming a conjecture of Mao (an off-diagonal special case).
+  - The binomial lemma: implied by Jacobsthal's theorem and by Straub (2014), Lemma 5.1.
+- **Not found anywhere (the contribution):** (a) for arbitrary K and every F of this form; A228960
+  Conjecture 2 when p ∣ k; the A132303–A132305 supercongruences (and every s ≥ 3), which need (a)
+  off the diagonal.
+- **Non-trivial:** yes. The hypotheses are met by every ratio of cyclotomic products, the conclusion
+  is checked on many examples, p^{2r} is attained, and the off-diagonal congruence is not a special
+  case of the known diagonal results.
+- **Useful:** settles Bala's open OEIS conjectures for A132303–A132305 and gives a general,
+  machine-checked congruence for the whole coefficient array that others can apply.
+- **Claimed honestly:** the paper credits all of the above and claims as new only the parts not found.
+
+Verdict: the main result is novel in its general (off-diagonal) form; publish with the credits above.
 
 ## Evidence
 

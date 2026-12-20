@@ -39,8 +39,10 @@ of the $d$ with $e_d\neq 0$, and every $N$ with $p^{r-1}\mid N$,
 for all $K\ge 0$, while $p^r$ divides $\coef{n}{F(x)^{pN}}$ whenever $p\nmid n$. The proof is
 elementary: it rests on the congruence $\binom{pM}{pJ}\equiv\binom{M}{J}\pmod{p^{2\vp(M)+2}}$ for
 all integers $M$, for which we give a short elementary proof, and on the observation that pairs of
-power series satisfying both congruences are closed under multiplication. As consequences we prove
-conjectures of P.~Bala recorded in the OEIS: the supercongruences
+power series satisfying both congruences are closed under multiplication. Part~(b) and the diagonal
+case $K=N$ of the congruence were obtained recently and independently by Blanco G\'omez, by a different
+method; the congruence for arbitrary $K$ appears to be new. As consequences we prove conjectures of
+P.~Bala recorded in the OEIS: the supercongruences
 $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for $a(n)=\coef{n}{(1+x+x^3+x^4)^n}$ (A228960) together
 with Bala's general conjecture for $a(n)=\coef{kn}{f(x)^{mn}}$ with $f$ any ratio of products of
 cyclotomic polynomials, and the same supercongruences for the sums
@@ -72,8 +74,19 @@ related sequences, among them
 \item A132303, A132304, A132305, the sums $\sum_{k=0}^{2n} T(n,k)^s$ for $s=3,4,5$, where
   $T(n,k)=\coef{k}{(1+x+x^2)^n}$, for primes $p\ge 5$.
 \end{itemize}
-These do not seem to follow from previously published results. In this note we prove all of them,
-as consequences of a single congruence for the full coefficient array of $F(x)^N$.
+In this note we prove all of them, as consequences of a single congruence for the full coefficient
+array of $F(x)^N$ (Theorem~\ref{thm:main}).
+
+\emph{Prior work.} In a recent preprint \cite{BG}, Blanco G\'omez proves, by a transfer theorem for
+exponential transforms, the supercongruence $\coef{N}{F^N}\equiv\coef{N/p}{F^{N/p}}\pmod{p^{2\vp(N)}}$
+for the series $F$ considered here and every odd prime $p$ dividing none of the $d$; this is the
+diagonal case $K=N$ of Theorem~\ref{thm:main}(a), and his Lemma~2.2 contains
+Theorem~\ref{thm:main}(b). From it he deduces both of Bala's conjectures for A228960, Conjecture~2
+for primes $p\nmid 2k$ and $p$ dividing none of the indices. A Jacobsthal-type congruence for the
+coefficients of $(1+x+\dots+x^s)^n$, confirming a conjecture of Mao on trinomial coefficients, is
+proved in \cite{BO}. As far as we know, Theorem~\ref{thm:main}(a) for arbitrary $K$ is new, and
+so are its consequences Conjecture~2 of A228960 when $p\mid k$ and the conjectures for A132303,
+A132304 and A132305, which need the congruence off the diagonal.
 
 \begin{theorem}\label{thm:main}
 Let $D$ be a finite set of positive integers, $e\colon D\to\Z$, and
@@ -304,6 +317,15 @@ informal proofs in the text as an exposition of that formal proof.
 F.~Beukers and M.~Vlasenko, \emph{Dwork crystals III: from excellent Frobenius lifts towards
 supercongruences}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023}, no.~23, 20433--20483;
 arXiv:2105.14841.
+
+\bibitem{BO}
+H.~Belbachir and Y.~Otmani, \emph{Supercongruences concerning bisnomial coefficients}, Rocky
+Mountain J.\ Math.\ \textbf{54} (2024), no.~4, 943--953.
+
+\bibitem{BG}
+R.~Blanco G\'omez, \emph{Exponential transforms and supercongruences: an order-two transfer
+theorem, modular forms behind Bala's prime bounds, and the first higher levels}, preprint (2026),
+Zenodo, \href{https://doi.org/10.5281/zenodo.23429107}{doi:10.5281/zenodo.23429107}.
 
 \bibitem{Brun}
 V.~Brun, J.~O.~Stubban, J.~E.~Fjeldstad, R.~Tambs Lyche, K.~E.~Aubert, W.~Ljunggren and
