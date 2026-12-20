@@ -11,7 +11,7 @@ Everything here is CC0 (public domain).
 ## Layout
 
 ```
-papers/      Finished papers (PDF). The final outputs.
+papers/      Finished papers (PDF), plus index.json listing them for millillion.org/papers.
 projects/    One folder per project, holding everything needed to produce its results:
   <name>/
     README.md         what the project is, its status and results
@@ -66,6 +66,8 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`). The first build downloads 
 3. Add the main theorems to `Audit.lean`.
 4. If there is a paper, write it as `projects/<name>/paper/main.tex`; `scripts/build-papers.sh` puts the PDF in
    `papers/<name>.pdf`.
+5. Add the paper to `papers/index.json` (title, date, summary, abstract, Lean theorems). Within the hour it appears
+   at millillion.org/papers/<name>/, with its PDF served from the site.
 
 ## Getting the OEIS data
 
