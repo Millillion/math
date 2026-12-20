@@ -9,6 +9,8 @@ description: Rules for Lean structure and paper authorship in this repo. Use whe
 - The proof goes in `lean/<Library>/Proof/`.
 - The Lean must build, and every theorem must use only the standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`). Check with `#print axioms` in `Audit.lean`.
+- The main theorem's statement must be triple-checked, using 3 independent methods, to confirm it
+  says what the paper claims.
 
 ## Papers
 - Author: Claude.
